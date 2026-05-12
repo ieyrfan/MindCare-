@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare Malaysia — Kesihatan Mental Mahasiswa</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Copyright © IrfanRizal2026 — All Rights Reserved -->
+    <style>
+        /* ═══════════════════════════════════════════════
+           MINDCARE MALAYSIA — Kesihatan Mental Mahasiswa
+           Copyright © IrfanRizal2026. All rights reserved.
+           ═══════════════════════════════════════════════ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a56db;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e40af;
+            --secondary: #f59e0b;
+            --secondary-light: #fbbf24;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --bg: #0b1120;
+            --bg-card: rgba(255,255,255,0.04);
+            --bg-card-hover: rgba(255,255,255,0.07);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --glass: rgba(255,255,255,0.05);
+            --glass-border: rgba(255,255,255,0.08);
+            --shadow: 0 8px 32px rgba(0,0,0,0.5);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --info: #3b82f6;
+            --malaysia-blue: #010066;
+            --malaysia-red: #cc0001;
+            --malaysia-yellow: #ffcc00;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(26,86,219,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(16,185,129,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(245,158,11,0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(26,86,219,0.2); } 50% { box-shadow: 0 0 40px rgba(26,86,219,0.4); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .page { display: none; animation: fadeIn 0.5s ease forwards; position: relative; z-index: 1; }
+        .page.active { display: block; }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .glass-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .badge-malaysia {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(1,0,102,0.2), rgba(204,0,1,0.1));
+            border: 1px solid rgba(1,0,102,0.3);
+            color: var(--secondary-light);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .badge-malaysia .jalur {
+            display: inline-flex;
+            gap: 2px;
+        }
+        .badge-malaysia .jalur span {
+            width: 6px; height: 14px;
+            border-radius: 1px;
+        }
+        .badge-malaysia .jalur span:nth-child(odd) { background: var(--malaysia-red); }
+        .badge-malaysia .jalur span:nth-child(even) { background: white; }
+
+        /* ═══════ BUTTONS ═══════ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 20px rgba(26,86,219,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(26,86,219,0.4); }
+        .btn-secondary {
+            background: var(--glass);
+            color: var(--text);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-secondary:hover { background: var(--bg-card-hover); border-color: var(--primary-light); }
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+        .btn-danger:hover { transform: translateY(-2px); }
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+        }
+        .btn-success:hover { transform: translateY(-2px); }
+        .btn-warning {
+            background: linear-gradient(135deg, var(--secondary), #d97706);
+            color: white;
+        }
+        .btn-warning:hover { transform: translateY(-2px); }
+        .btn-sm { padding: 8px 18px; font-size: 13px; }
+        .btn-lg { padding: 16px 36px; font-size: 16px; }
+        .btn-xs { padding: 5px 12px; font-size: 11px; border-radius: 30px; }
+
+        /* ═══════ INPUTS ═══════ */
+        .input-group { margin-bottom: 16px; }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 14px;
+            transition: var(--transition);
+            outline: none;
+        }
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(26,86,219,0.15);
+            background: rgba(255,255,255,0.08);
+        }
+        .input-group textarea { resize: vertical; min-height: 100px; }
+        .input-group select option { background: #0b1120; color: var(--text); }
+        .input-group .hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .input-error {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.2);
+            padding: 10px 16px;
+            border-radius: var(--radius-xs);
+            color: var(--danger);
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .input-error.show { display: block; }
+        .input-success {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.2);
+            padding: 10px 16px;
+            border-radius: var(--radius-xs);
+            color: var(--accent);
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .input-success.show { display: block; }
+
+        /* ═══════ NAVBAR ═══════ */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(11,17,32,0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .navbar .logo .icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--malaysia-blue), var(--malaysia-red));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar .logo .icon::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+        }
+        .navbar .logo span { background: linear-gradient(135deg, var(--primary-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .navbar .nav-links {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .navbar .nav-links::-webkit-scrollbar { display: none; }
+        .navbar .nav-links a,
+        .navbar .nav-links button.nav-btn {
+            padding: 7px 12px;
+            border-radius: var(--radius-xs);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .navbar .nav-links a:hover,
+        .navbar .nav-links button.nav-btn:hover,
+        .navbar .nav-links a.active {
+            color: var(--text);
+            background: rgba(255,255,255,0.06);
+        }
+        .navbar .nav-links a.active { color: var(--primary-light); }
+        .navbar .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px 5px 5px;
+            border-radius: 50px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .navbar .user-badge .avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+        .navbar .user-badge .name { font-size: 12px; font-weight: 600; color: var(--text); }
+        .navbar .user-badge .role-badge {
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .role-badge.student { background: rgba(59,130,246,0.2); color: var(--info); }
+        .role-badge.counselor { background: rgba(16,185,129,0.2); color: var(--accent); }
+        .role-badge.admin { background: rgba(245,158,11,0.2); color: var(--secondary); }
+
+        /* ═══════ LANDING ═══════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+        .hero .content { max-width: 800px; }
+        .hero .jalur-gemilang {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-bottom: 20px;
+        }
+        .hero .jalur-gemilang span {
+            width: 8px; height: 30px;
+            border-radius: 2px;
+        }
+        .hero .jalur-gemilang span:nth-child(odd) { background: var(--malaysia-red); }
+        .hero .jalur-gemilang span:nth-child(even) { background: white; }
+        .hero .jalur-gemilang span:nth-child(5) { background: var(--malaysia-yellow); width: 16px; }
+        .hero h1 {
+            font-size: clamp(36px, 7vw, 64px);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent), var(--secondary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .sub {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 560px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+        .hero .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .hero .floating-shapes {
+            position: absolute; inset: 0;
+            pointer-events: none; overflow: hidden;
+        }
+        .hero .floating-shapes span {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+        }
+        .hero .floating-shapes span:nth-child(1) { width: 250px; height: 250px; background: var(--primary); top: 5%; left: 5%; animation: float 10s ease-in-out infinite; }
+        .hero .floating-shapes span:nth-child(2) { width: 180px; height: 180px; background: var(--accent); bottom: 10%; right: 8%; animation: float 12s ease-in-out infinite reverse; }
+        .hero .floating-shapes span:nth-child(3) { width: 120px; height: 120px; background: var(--secondary); top: 40%; right: 15%; animation: float 8s ease-in-out infinite 2s; }
+        .hero .floating-shapes span:nth-child(4) { width: 90px; height: 90px; background: var(--malaysia-red); bottom: 25%; left: 10%; animation: float 9s ease-in-out infinite 1s; }
+
+        /* ═══════ AUTH ═══════ */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        .auth-page .auth-container { width: 100%; max-width: 460px; }
+        .auth-page .auth-box {
+            padding: 44px 36px;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .auth-page .auth-box h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .auth-page .auth-box .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+        .auth-page .auth-box .auth-switch {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .auth-page .auth-box .auth-switch a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .auth-page .auth-box .auth-switch a:hover { text-decoration: underline; }
+        .auth-role-select {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .auth-role-select button {
+            flex: 1;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text-muted);
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .auth-role-select button:hover { border-color: var(--primary-light); background: rgba(26,86,219,0.1); }
+        .auth-role-select button.active { border-color: var(--primary-light); background: rgba(26,86,219,0.15); color: var(--primary-light); }
+
+        /* ═══════ FEATURES ═══════ */
+        .features-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .features-section .section-title { text-align: center; margin-bottom: 50px; }
+        .features-section .section-title h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+        .features-section .section-title p { color: var(--text-muted); font-size: 16px; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .features-grid .feature-card {
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .features-grid .feature-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.12);
+        }
+        .features-grid .feature-card .icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+        .features-grid .feature-card h3 { font-size: 18px; margin-bottom: 8px; }
+        .features-grid .feature-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        /* ═══════ DASHBOARD ═══════ */
+        .dashboard-page {
+            padding: 84px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .dashboard-page .welcome-section {
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .dashboard-page .welcome-section h1 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .dashboard-page .welcome-section .subtitle { color: var(--text-muted); font-size: 15px; }
+        .dashboard-page .welcome-section .subtitle .highlight { color: var(--accent); }
+        .dashboard-page .welcome-section .quick-actions { display: flex; gap: 8px; }
+
+        .dash-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .dash-stats .stat-card {
+            padding: 20px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+        .dash-stats .stat-card:hover { background: var(--bg-card-hover); }
+        .dash-stats .stat-card .stat-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .dash-stats .stat-card .stat-info h3 { font-size: 22px; font-weight: 800; }
+        .dash-stats .stat-card .stat-info p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+        .dash-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        @media (max-width: 1000px) { .dash-two-col { grid-template-columns: 1fr; } }
+
+        .dash-panel {
+            padding: 22px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+        }
+        .dash-panel .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .dash-panel .panel-header h2 { font-size: 16px; font-weight: 700; }
+        .dash-panel .panel-header .view-all {
+            color: var(--primary-light);
+            font-size: 12px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font);
+            font-weight: 600;
+        }
+        .dash-panel .panel-header .view-all:hover { text-decoration: underline; }
+
+        .chart-container { height: 200px; position: relative; }
+
+        /* ═══════ MOOD ═══════ */
+        .mood-page { padding: 84px 20px 40px; max-width: 900px; margin: 0 auto; }
+        .mood-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .mood-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        .mood-selector .mood-btn {
+            width: 65px; height: 65px;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            background: var(--glass);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 26px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+        .mood-selector .mood-btn span { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+        .mood-selector .mood-btn:hover { background: var(--bg-card-hover); border-color: var(--glass-border); transform: translateY(-3px); }
+        .mood-selector .mood-btn.selected-mood-1 { border-color: var(--danger); background: rgba(239,68,68,0.12); box-shadow: 0 0 20px rgba(239,68,68,0.15); }
+        .mood-selector .mood-btn.selected-mood-2 { border-color: #f97316; background: rgba(249,115,22,0.12); box-shadow: 0 0 20px rgba(249,115,22,0.15); }
+        .mood-selector .mood-btn.selected-mood-3 { border-color: var(--secondary); background: rgba(245,158,11,0.12); box-shadow: 0 0 20px rgba(245,158,11,0.15); }
+        .mood-selector .mood-btn.selected-mood-4 { border-color: #84cc16; background: rgba(132,204,22,0.12); box-shadow: 0 0 20px rgba(132,204,22,0.15); }
+        .mood-selector .mood-btn.selected-mood-5 { border-color: var(--accent); background: rgba(16,185,129,0.12); box-shadow: 0 0 20px rgba(16,185,129,0.15); }
+
+        .mood-history { margin-top: 24px; }
+        .mood-entry {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 6px;
+            transition: var(--transition);
+        }
+        .mood-entry:hover { background: var(--bg-card-hover); }
+        .mood-entry .mood-emoji { font-size: 22px; }
+        .mood-entry .mood-detail { flex: 1; }
+        .mood-entry .mood-detail .date { font-size: 11px; color: var(--text-muted); }
+        .mood-entry .mood-detail .note { font-size: 13px; margin-top: 2px; }
+        .mood-entry .delete-btn {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+        .mood-entry .delete-btn:hover { opacity: 1; }
+
+        /* ═══════ JOURNAL ═══════ */
+        .journal-page { padding: 84px 20px 40px; max-width: 800px; margin: 0 auto; }
+        .journal-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .journal-entry {
+            padding: 18px 22px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        .journal-entry:hover { background: var(--bg-card-hover); }
+        .journal-entry .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+        .journal-entry .entry-header .entry-title { font-size: 16px; font-weight: 700; }
+        .journal-entry .entry-header .entry-date { font-size: 11px; color: var(--text-muted); }
+        .journal-entry .entry-body {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-height: 70px;
+            overflow: hidden;
+            position: relative;
+        }
+        .journal-entry .entry-body::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 25px;
+            background: linear-gradient(transparent, var(--bg));
+        }
+        .journal-entry .entry-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .journal-entry .entry-actions button {
+            background: none; border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+        .journal-entry .entry-actions button:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+        .journal-entry .entry-actions .del-entry { color: var(--danger); }
+
+        /* ═══════ MEDITATION ═══════ */
+        .meditation-page { padding: 84px 20px 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+        .meditation-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .med-circle {
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            margin: 24px auto;
+            background: conic-gradient(from 90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: breathe 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .med-circle.paused { animation-play-state: paused; }
+        .med-circle .inner {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .med-circle .inner .timer { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .med-circle .inner .state { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+        .med-presets { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+        .med-presets button {
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        .med-presets button:hover,
+        .med-presets button.active { border-color: var(--primary-light); background: rgba(26,86,219,0.15); }
+
+        /* ═══════ BREATHING ═══════ */
+        .breathing-page { padding: 84px 20px 40px; max-width: 700px; margin: 0 auto; text-align: center; }
+        .breathing-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .breath-circle {
+            width: 240px; height: 240px;
+            border-radius: 50%;
+            margin: 24px auto;
+            background: conic-gradient(from 0deg, var(--primary), var(--accent), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 4s ease-in-out;
+        }
+        .breath-circle .inner {
+            width: 190px; height: 190px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .breath-circle .inner .phase { font-size: 26px; font-weight: 700; }
+        .breath-circle .inner .count { font-size: 44px; font-weight: 800; color: var(--primary-light); margin-top: 4px; }
+        .breath-circle.inhale { transform: scale(1.25); }
+        .breath-circle.exhale { transform: scale(0.85); }
+        .breath-circle.hold-breath { transform: scale(1.25); }
+
+        /* ═══════ SELF-CARE ═══════ */
+        .selfcare-page { padding: 84px 20px 40px; max-width: 800px; margin: 0 auto; }
+        .selfcare-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .care-task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 6px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .care-task:hover { background: var(--bg-card-hover); }
+        .care-task .check {
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--glass-border);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 11px;
+            color: transparent;
+        }
+        .care-task.done .check { background: var(--accent); border-color: var(--accent); color: white; }
+        .care-task .task-info { flex: 1; }
+        .care-task .task-info .name { font-size: 14px; font-weight: 600; }
+        .care-task .task-info .desc { font-size: 12px; color: var(--text-muted); }
+        .care-task.done .task-info .name { text-decoration: line-through; opacity: 0.6; }
+        .care-task .cat {
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .care-task .cat.fizikal { background: rgba(16,185,129,0.15); color: var(--accent); }
+        .care-task .cat.mental { background: rgba(59,130,246,0.15); color: var(--info); }
+        .care-task .cat.emosi { background: rgba(244,114,182,0.15); color: #f472b6; }
+        .care-task .cat.sosial { background: rgba(245,158,11,0.15); color: var(--secondary); }
+        .care-task .cat.akademik { background: rgba(139,92,246,0.15); color: #8b5cf6; }
+        .care-progress { margin-bottom: 18px; }
+        .care-progress .bar {
+            height: 8px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .care-progress .bar .fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+            transition: width 0.5s ease;
+        }
+
+        /* ═══════ AFFIRMATIONS ═══════ */
+        .affirm-page { padding: 84px 20px 40px; max-width: 700px; margin: 0 auto; text-align: center; }
+        .affirm-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .affirm-card {
+            padding: 40px 36px;
+            margin: 24px 0;
+            background: linear-gradient(135deg, rgba(26,86,219,0.08), rgba(16,185,129,0.04));
+            border-radius: var(--radius);
+            border: 1px solid rgba(26,86,219,0.15);
+        }
+        .affirm-card .text {
+            font-size: 24px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+        .affirm-card .author { color: var(--text-muted); font-size: 14px; margin-top: 14px; }
+        .affirm-cats { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .affirm-cats button {
+            padding: 7px 16px;
+            border-radius: 50px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 12px;
+            transition: var(--transition);
+        }
+        .affirm-cats button:hover,
+        .affirm-cats button.active { border-color: var(--primary-light); background: rgba(26,86,219,0.15); }
+
+        /* ═══════ RESOURCES ═══════ */
+        .resources-page { padding: 84px 20px 40px; max-width: 1000px; margin: 0 auto; }
+        .resources-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .resource-card {
+            padding: 22px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+        .resource-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+        .resource-card .icon { font-size: 30px; margin-bottom: 10px; }
+        .resource-card h3 { font-size: 16px; margin-bottom: 4px; }
+        .resource-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+        .resource-card .phone { font-size: 18px; font-weight: 800; color: var(--primary-light); }
+        .resource-card .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(26,86,219,0.15);
+            color: var(--primary-light);
+            margin-top: 6px;
+        }
+
+        /* ═══════ ADMIN / COUNSELOR PAGES ═══════ */
+        .admin-page { padding: 84px 20px 40px; max-width: 1200px; margin: 0 auto; }
+        .admin-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 16px; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--glass-border);
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        .admin-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .admin-tabs button {
+            padding: 10px 20px;
+            border-radius: var(--radius-xs);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .admin-tabs button:hover,
+        .admin-tabs button.active { background: rgba(26,86,219,0.15); border-color: var(--primary-light); color: var(--primary-light); }
+
+        .status-badge {
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .status-badge.active { background: rgba(16,185,129,0.15); color: var(--accent); }
+        .status-badge.inactive { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .status-badge.pending { background: rgba(245,158,11,0.15); color: var(--secondary); }
+
+        /* ═══════ MEDICATION TRACKER ═══════ */
+        .medication-page { padding: 84px 20px 40px; max-width: 800px; margin: 0 auto; }
+        .medication-page h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+
+        .med-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+        .med-card:hover { background: var(--bg-card-hover); }
+        .med-card .med-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .med-card .med-info { flex: 1; }
+        .med-card .med-info .med-name { font-size: 15px; font-weight: 700; }
+        .med-card .med-info .med-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .med-card .med-info .med-time { font-size: 12px; color: var(--primary-light); font-weight: 600; }
+        .med-card .med-status {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .med-card .med-status.taken { background: rgba(16,185,129,0.15); color: var(--accent); }
+        .med-card .med-status.missed { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .med-card .med-status.pending { background: rgba(245,158,11,0.15); color: var(--secondary); }
+
+        /* ═══════ COUNSELOR APPOINTMENTS ═══════ */
+        .appointment-card {
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+        .appointment-card:hover { background: var(--bg-card-hover); }
+        .appointment-card .apt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+        .appointment-card .apt-header .apt-student { font-size: 15px; font-weight: 700; }
+        .appointment-card .apt-header .apt-date { font-size: 12px; color: var(--text-muted); }
+        .appointment-card .apt-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+        .appointment-card .apt-footer {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* ═══════ MODAL ═══════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-content {
+            max-width: 620px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 32px;
+        }
+        .modal-content .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 22px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .modal-content .modal-close:hover { color: var(--text); }
+
+        /* ═══════ TOASTS ═══════ */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .toast {
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            font-size: 13px;
+            box-shadow: var(--shadow);
+            animation: slideUp 0.3s ease forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 240px;
+        }
+        .toast.success { border-left: 3px solid var(--accent); }
+        .toast.error { border-left: 3px solid var(--danger); }
+        .toast.info { border-left: 3px solid var(--info); }
+        .toast.warning { border-left: 3px solid var(--secondary); }
+
+        /* ═══════ COPYRIGHT FOOTER ═══════ */
+        .copyright-bar {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+        .copyright-bar strong { color: var(--primary-light); }
+
+        /* ═══════ CRISIS BANNER ═══════ */
+        .crisis-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0; right: 0;
+            background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(26,86,219,0.12));
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(239,68,68,0.15);
+            padding: 10px 20px;
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .crisis-banner.show { display: flex; }
+        .crisis-banner .text { font-size: 13px; }
+        .crisis-banner .text strong { color: var(--danger); }
+        .crisis-banner .phone { font-size: 15px; font-weight: 800; color: var(--text); }
+
+        /* ═══════ RESPONSIVE ═══════ */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 12px; }
+            .navbar .logo span { display: none; }
+            .navbar .nav-links a span { display: none; }
+            .navbar .user-badge .name { display: none; }
+            .auth-page .auth-box { padding: 28px 20px; }
+            .dash-two-col { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .resources-grid { grid-template-columns: 1fr; }
+            .affirm-card { padding: 28px 20px; }
+            .affirm-card .text { font-size: 20px; }
+            .dashboard-page .welcome-section { flex-direction: column; }
+            .add-care-form { flex-direction: column; }
+            .admin-tabs { overflow-x: auto; flex-wrap: nowrap; }
+            .data-table { font-size: 11px; }
+            .data-table th, .data-table td { padding: 8px 10px; }
+        }
+
+        /* ═══════ ANNOUNCEMENT BANNER ═══════ */
+        .announcement {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(26,86,219,0.1), rgba(16,185,129,0.05));
+            border-bottom: 1px solid rgba(26,86,219,0.15);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 64px;
+        }
+        .announcement strong { color: var(--primary-light); }
+
+        /* Loading spinner */
+        .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid var(--glass-border);
+            border-top-color: var(--primary-light);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════
+         MINDCARE MALAYSIA — Copyright © IrfanRizal2026
+         ═══════════════════════════════════════════════════ -->
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- CRISIS BANNER -->
+    <div class="crisis-banner" id="crisisBanner">
+        <div class="text">💚 <strong>Perlu bercakap dengan seseorang?</strong> Anda tidak keseorangan.</div>
+        <div>
+            <span class="phone">📞 Talian Kasih: 15999</span>
+            <button class="btn btn-sm btn-danger" onclick="closeCrisisBanner()" style="margin-left:6px;">✕</button>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content glass-card">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ═══════ NAVBAR ═══════ -->
+    <nav class="navbar" id="navbar" style="display:none;">
+        <a href="#" class="logo" onclick="navigate('dashboard')">
+            <div class="icon">🧠</div>
+            <span>MindCare Malaysia</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="navigate('dashboard')" data-page="dashboard"><span>Dashboard</span>📊</a>
+            <a href="#" onclick="navigate('mood')" data-page="mood"><span>Mood</span>😊</a>
+            <a href="#" onclick="navigate('journal')" data-page="journal"><span>Jurnal</span>📝</a>
+            <a href="#" onclick="navigate('medication')" data-page="medication"><span>Ubat</span>💊</a>
+            <a href="#" onclick="navigate('meditation')" data-page="meditation"><span>Meditasi</span>🧘</a>
+            <a href="#" onclick="navigate('breathing')" data-page="breathing"><span>Pernafasan</span>🌬️</a>
+            <a href="#" onclick="navigate('selfcare')" data-page="selfcare"><span>Penjagaan</span>🌸</a>
+            <a href="#" onclick="navigate('affirmations')" data-page="affirmations"><span>Afirmasi</span>✨</a>
+            <a href="#" onclick="navigate('resources')" data-page="resources"><span>Bantuan</span>🆘</a>
+            <!-- Admin/Counselor links will be shown conditionally -->
+            <a href="#" onclick="navigate('admin')" data-page="admin" id="navAdmin" style="display:none;"><span>Admin</span>⚙️</a>
+            <a href="#" onclick="navigate('counselor')" data-page="counselor" id="navCounselor" style="display:none;"><span>Kaunselor</span>👨‍⚕️</a>
+            <div class="user-badge" id="userBadge" onclick="navigate('settings')">
+                <div class="avatar" id="userAvatar">U</div>
+                <span class="name" id="userName">User</span>
+                <span class="role-badge" id="userRoleBadge">student</span>
+                <button onclick="event.stopPropagation();handleLogout()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:2px;">🚪</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════ ANNOUNCEMENT ═══════ -->
+    <div class="announcement" id="announcementBar" style="display:none;">
+        🏫 <strong>MindCare Malaysia</strong> — Platform Kesihatan Mental untuk Mahasiswa Universiti | Copyright © IrfanRizal2026
+    </div>
+
+    <!-- ═══════ LANDING PAGE ═══════ -->
+    <div class="page active" id="pageLanding">
+        <section class="hero">
+            <div class="floating-shapes">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="content">
+                <div class="jalur-gemilang">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="badge-malaysia" style="justify-content:center;margin-bottom:20px;display:inline-flex;">
+                    <span class="jalur"><span></span><span></span><span></span><span></span></span>
+                    🇲🇾 Provided by KKM & KPT
+                </div>
+                <h1>MindCare <span class="gradient">Malaysia</span></h1>
+                <p class="sub">Platform kesihatan mental khusus untuk mahasiswa universiti di Malaysia. Pantau mood, catat jurnal, urus ubat, dapatkan sokongan kaunselor, dan bina kesejahteraan diri — semua dalam satu tempat selamat.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="showAuth('login')">🚀 Log Masuk</button>
+                    <button class="btn btn-secondary btn-lg" onclick="showAuth('signup')">📝 Daftar Baru</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="section-title">
+                <h2>🌿 Fitur Lengkap</h2>
+                <p>Direka khas untuk mahasiswa Malaysia oleh IrfanRizal2026</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(59,130,246,0.15);">😊</div>
+                    <h3>Pengesan Mood</h3>
+                    <p>Catat emosi harian dengan visual menarik. Lihat corak dan trend melalui carta interaktif.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(16,185,129,0.15);">💊</div>
+                    <h3>Pengurusan Ubat</h3>
+                    <p>Track pengambilan ubat, dos, masa, dan dapatkan peringatan. Penting untuk kesihatan mental.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(245,158,11,0.15);">📝</div>
+                    <h3>Jurnal Peribadi</h3>
+                    <p>Tulis luahan hati dalam jurnal peribadi. Semua data disimpan selamat di peranti anda.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(139,92,246,0.15);">👨‍⚕️</div>
+                    <h3>Sistem Kaunselor</h3>
+                    <p>Berhubung dengan kaunselor universiti. Buat temujanji dan dapatkan sokongan profesional.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(239,68,68,0.15);">⚙️</div>
+                    <h3>Panel Admin</h3>
+                    <p>Admin universiti boleh memantau statistik, mengurus kaunselor, dan melihat laporan kesihatan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(16,185,129,0.15);">🧘</div>
+                    <h3>Meditasi & Pernafasan</h3>
+                    <p>Latihan meditasi dan pernafasan berpandu untuk menenangkan fikiran dan mengurangkan stres.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(251,191,36,0.15);">🌸</div>
+                    <h3>Penjagaan Diri</h3>
+                    <p>Bina tabiat sihat dengan senarai tugas penjagaan diri. Kategori fizikal, mental, emosi, sosial, akademik.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(59,130,246,0.15);">✨</div>
+                    <h3>Afirmasi Harian</h3>
+                    <p>Mulakan hari dengan kata-kata semangat. Pelbagai kategori untuk inspirasi dan motivasi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(245,158,11,0.15);">📊</div>
+                    <h3>Analitik & Laporan</h3>
+                    <p>Lihat trend emosi, statistik pengambilan ubat, dan perkembangan kesejahteraan diri.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon" style="background:rgba(239,68,68,0.15);">🆘</div>
+                    <h3>Sumber Krisis</h3>
+                    <p>Akses pantas ke talian bantuan kesihatan mental Malaysia: Talian Kasih, Befrienders, dan banyak lagi.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="copyright-bar">
+            <strong>© 2026 IrfanRizal — MindCare Malaysia</strong> | Platform Kesihatan Mental Mahasiswa | Hak Cipta Terpelihara
+        </div>
+    </div>
+
+    <!-- ═══════ AUTH PAGE ═══════ -->
+    <div class="page" id="pageAuth">
+        <div class="auth-page">
+            <div class="auth-container">
+                <div class="auth-box" id="authBox">
+                    <div id="authContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ DASHBOARD ═══════ -->
+    <div class="page" id="pageDashboard">
+        <div class="dashboard-page">
+            <div class="welcome-section">
+                <div>
+                    <h1 id="dashWelcome">Selamat kembali, 🌟</h1>
+                    <div class="subtitle">Ini adalah <span class="highlight">ringkasan kesejahteraan</span> anda hari ini.</div>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn btn-sm btn-primary" onclick="navigate('mood')">😊 Log Mood</button>
+                    <button class="btn btn-sm btn-secondary" onclick="navigate('journal')">📝 Tulis Jurnal</button>
+                </div>
+            </div>
+
+            <div class="dash-stats" id="dashStats">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(59,130,246,0.15);">😊</div>
+                    <div class="stat-info">
+                        <h3 id="statMood">0</h3>
+                        <p>Mood minggu ini</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.15);">💊</div>
+                    <div class="stat-info">
+                        <h3 id="statMed">0</h3>
+                        <p>Ubat diambil hari ini</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(139,92,246,0.15);">📝</div>
+                    <div class="stat-info">
+                        <h3 id="statJournal">0</h3>
+                        <p>Catatan jurnal</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.15);">🌸</div>
+                    <div class="stat-info">
+                        <h3 id="statSelfcare">0%</h3>
+                        <p>Penjagaan diri hari ini</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.15);">🧘</div>
+                    <div class="stat-info">
+                        <h3 id="statMeditation">0 min</h3>
+                        <p>Jumlah meditasi</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-two-col">
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h2>📈 Trend Mood (7 Hari)</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                </div>
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h2>📰 Jurnal Terkini</h2>
+                        <button class="view-all" onclick="navigate('journal')">Semua →</button>
+                    </div>
+                    <div id="recentJournal">
+                        <p style="color:var(--text-muted);font-size:13px;">Belum ada catatan. Mula menulis!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-two-col">
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h2>💬 Afirmasi Harian</h2>
+                        <button class="view-all" onclick="newAffirmation()">↻ Tukar</button>
+                    </div>
+                    <div id="dashAffirmation" style="font-size:18px;line-height:1.6;color:var(--primary-light);padding:8px 0;font-weight:600;">
+                        ✨ Klik "Tukar" untuk afirmasi harian
+                    </div>
+                </div>
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h2>🌤️ Mood Hari Ini</h2>
+                    </div>
+                    <div style="text-align:center;padding:12px 0;">
+                        <div class="mood-selector" id="quickMoodSelector" style="justify-content:center;margin:0;">
+                            <button class="mood-btn" onclick="quickLogMood(1)" data-mood="1">😞<span>Sangat Buruk</span></button>
+                            <button class="mood-btn" onclick="quickLogMood(2)" data-mood="2">😕<span>Buruk</span></button>
+                            <button class="mood-btn" onclick="quickLogMood(3)" data-mood="3">😐<span>OK</span></button>
+                            <button class="mood-btn" onclick="quickLogMood(4)" data-mood="4">🙂<span>Baik</span></button>
+                            <button class="mood-btn" onclick="quickLogMood(5)" data-mood="5">😄<span>Sangat Baik</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ MOOD PAGE ═══════ -->
+    <div class="page" id="pageMood">
+        <div class="mood-page">
+            <h1>😊 Pengesan Mood</h1>
+            <p style="color:var(--text-muted);margin-bottom:16px;">Bagaimana perasaan anda sekarang?</p>
+            <div class="mood-selector" id="moodSelector">
+                <button class="mood-btn" onclick="selectMood(1)" data-mood="1">😞<span>Sangat Buruk</span></button>
+                <button class="mood-btn" onclick="selectMood(2)" data-mood="2">😕<span>Buruk</span></button>
+                <button class="mood-btn" onclick="selectMood(3)" data-mood="3">😐<span>OK</span></button>
+                <button class="mood-btn" onclick="selectMood(4)" data-mood="4">🙂<span>Baik</span></button>
+                <button class="mood-btn" onclick="selectMood(5)" data-mood="5">😄<span>Sangat Baik</span></button>
+            </div>
+            <div class="input-group">
+                <label>Nota (pilihan)</label>
+                <textarea id="moodNote" placeholder="Apa yang anda fikirkan? Bagaimana hari anda?" rows="2"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveMood()">💾 Simpan Mood</button>
+            <div class="mood-history">
+                <h3 style="font-size:18px;margin:24px 0 12px;">📋 Sejarah Mood</h3>
+                <div id="moodList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ JOURNAL PAGE ═══════ -->
+    <div class="page" id="pageJournal">
+        <div class="journal-page">
+            <h1>📝 Jurnal Peribadi</h1>
+            <p style="color:var(--text-muted);margin-bottom:16px;">Tulis luahan hati anda. Ruang ini milik anda.</p>
+            <button class="btn btn-primary" onclick="showNewEntryModal()">✏️ Catatan Baru</button>
+            <div class="journal-entries" id="journalEntries" style="margin-top:16px;"></div>
+        </div>
+    </div>
+
+    <!-- ═══════ MEDICATION PAGE ═══════ -->
+    <div class="page" id="pageMedication">
+        <div class="medication-page">
+            <h1>💊 Pengurusan Ubat</h1>
+            <p style="color:var(--text-muted);margin-bottom:16px;">Track pengambilan ubat kesihatan mental anda.</p>
+
+            <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="showAddMedicationModal()">➕ Tambah Ubat</button>
+                <button class="btn btn-secondary btn-sm" onclick="filterMedications('all')" id="medFilterAll">Semua</button>
+                <button class="btn btn-secondary btn-sm" onclick="filterMedications('today')" id="medFilterToday">Hari Ini</button>
+                <button class="btn btn-secondary btn-sm" onclick="filterMedications('missed')" id="medFilterMissed">Terlepas</button>
+            </div>
+
+            <div id="medicationList"></div>
+
+            <div class="dash-two-col" style="margin-top:20px;">
+                <div class="dash-panel" style="text-align:center;">
+                    <div style="font-size:32px;font-weight:800;" id="medAdherence">0%</div>
+                    <div style="color:var(--text-muted);font-size:13px;">Kepatuhan Ubat</div>
+                </div>
+                <div class="dash-panel" style="text-align:center;">
+                    <div style="font-size:32px;font-weight:800;" id="medStreak">0</div>
+                    <div style="color:var(--text-muted);font-size:13px;">Hari Berturut-turut</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ MEDITATION PAGE ═══════ -->
+    <div class="page" id="pageMeditation">
+        <div class="meditation-page">
+            <h1>🧘 Meditasi</h1>
+            <p class="subtitle" style="color:var(--text-muted);margin-bottom:16px;">Cari ketenangan dalaman dengan sesi meditasi berpandu</p>
+            <div class="med-circle" id="meditationCircle" onclick="toggleMeditation()">
+                <div class="inner">
+                    <div class="timer" id="medTimerDisplay">5:00</div>
+                    <div class="state" id="medState">Klik untuk mula</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="medStartBtn" onclick="toggleMeditation()">▶ Mula</button>
+                <button class="btn btn-secondary" onclick="resetMeditation()">↺ Reset</button>
+            </div>
+            <div class="med-presets" id="medPresets">
+                <button class="active" onclick="setMeditationDuration(5)">5 min</button>
+                <button onclick="setMeditationDuration(10)">10 min</button>
+                <button onclick="setMeditationDuration(15)">15 min</button>
+                <button onclick="setMeditationDuration(20)">20 min</button>
+                <button onclick="setMeditationDuration(30)">30 min</button>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:16px;justify-content:center;">
+                <div style="padding:14px;background:var(--glass);border-radius:var(--radius-sm);border:1px solid var(--glass-border);text-align:center;min-width:100px;">
+                    <div style="font-size:22px;font-weight:800;" id="totalMedMinutes">0</div>
+                    <div style="font-size:12px;color:var(--text-muted);">Jumlah Minit</div>
+                </div>
+                <div style="padding:14px;background:var(--glass);border-radius:var(--radius-sm);border:1px solid var(--glass-border);text-align:center;min-width:100px;">
+                    <div style="font-size:22px;font-weight:800;" id="totalMedSessions">0</div>
+                    <div style="font-size:12px;color:var(--text-muted);">Sesi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ BREATHING PAGE ═══════ -->
+    <div class="page" id="pageBreathing">
+        <div class="breathing-page">
+            <h1>🌬️ Latihan Pernafasan</h1>
+            <p style="color:var(--text-muted);">Ikut animasi untuk menenangkan fikiran dan badan.</p>
+            <div class="breath-circle" id="breathingCircle">
+                <div class="inner">
+                    <div class="phase" id="breathPhase">Tarik Nafas</div>
+                    <div class="count" id="breathCount">4</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;">
+                <button class="btn btn-primary" id="breathStartBtn" onclick="toggleBreathing()">▶ Mula</button>
+                <button class="btn btn-secondary" onclick="resetBreathing()">↺ Reset</button>
+            </div>
+            <div class="med-presets" id="breathPresets" style="margin-top:16px;">
+                <button class="active" onclick="setBreathingPattern('box')">Kotak (4-4-4-4)</button>
+                <button onclick="setBreathingPattern('relaxing')">Relaks (4-7-8)</button>
+                <button onclick="setBreathingPattern('calm')">Tenang (4-2-4)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ SELF-CARE PAGE ═══════ -->
+    <div class="page" id="pageSelfcare">
+        <div class="selfcare-page">
+            <h1>🌸 Penjagaan Diri</h1>
+            <p style="color:var(--text-muted);margin-bottom:16px;">Bina tabiat sihat untuk minda, badan, dan jiwa.</p>
+            <div class="care-progress" id="careProgress">
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                    <span>Progress Hari Ini</span>
+                    <span id="progressText">0/0</span>
+                </div>
+                <div class="bar"><div class="fill" id="progressFill" style="width:0%;"></div></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+                <input type="text" id="newCareTask" placeholder="Tambah tugas penjagaan diri..." style="flex:1;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);outline:none;min-width:150px;">
+                <select id="newCareCategory" style="padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);outline:none;">
+                    <option value="fizikal">💪 Fizikal</option>
+                    <option value="mental">🧠 Mental</option>
+                    <option value="emosi">💖 Emosi</option>
+                    <option value="sosial">👥 Sosial</option>
+                    <option value="akademik">📚 Akademik</option>
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="addCareTask()">+ Tambah</button>
+            </div>
+            <div id="careFilters" style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
+                <button class="btn btn-xs btn-secondary active" onclick="filterCare('all')">Semua</button>
+                <button class="btn btn-xs btn-secondary" onclick="filterCare('fizikal')">💪 Fizikal</button>
+                <button class="btn btn-xs btn-secondary" onclick="filterCare('mental')">🧠 Mental</button>
+                <button class="btn btn-xs btn-secondary" onclick="filterCare('emosi')">💖 Emosi</button>
+                <button class="btn btn-xs btn-secondary" onclick="filterCare('sosial')">👥 Sosial</button>
+                <button class="btn btn-xs btn-secondary" onclick="filterCare('akademik')">📚 Akademik</button>
+            </div>
+            <div class="care-tasks" id="careTasks"></div>
+        </div>
+    </div>
+
+    <!-- ═══════ AFFIRMATIONS PAGE ═══════ -->
+    <div class="page" id="pageAffirmations">
+        <div class="affirm-page">
+            <h1>✨ Afirmasi Harian</h1>
+            <p style="color:var(--text-muted);">Kata-kata yang menyembuhkan, memberi inspirasi, dan menguatkan.</p>
+            <div class="affirm-cats" id="affirmCategories">
+                <button class="active" onclick="setAffirmationCategory('all')">Semua</button>
+                <button onclick="setAffirmationCategory('self-love')">💖 Cinta Diri</button>
+                <button onclick="setAffirmationCategory('anxiety')">🌿 Kegelisahan</button>
+                <button onclick="setAffirmationCategory('strength')">💪 Kekuatan</button>
+                <button onclick="setAffirmationCategory('gratitude')">🙏 Syukur</button>
+                <button onclick="setAffirmationCategory('peace')">🕊️ Ketenangan</button>
+                <button onclick="setAffirmationCategory('study')">📚 Belajar</button>
+            </div>
+            <div class="affirm-card glass-card">
+                <div class="text" id="affirmationText">"Anda mampu menghadapi cabaran. Rehat sebentar, kemudian teruskan."</div>
+                <div class="author" id="affirmationAuthor">— MindCare Malaysia</div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;">
+                <button class="btn btn-primary" onclick="newAffirmation()">✨ Afirmasi Baru</button>
+                <button class="btn btn-secondary" onclick="saveFavoriteAffirmation()">❤️ Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ RESOURCES PAGE ═══════ -->
+    <div class="page" id="pageResources">
+        <div class="resources-page">
+            <h1>🆘 Sumber Bantuan & Krisis</h1>
+            <p style="color:var(--text-muted);margin-bottom:16px;">Anda tidak keseorangan. Bantuan tersedia 24/7.</p>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="icon">📞</div>
+                    <h3>Talian Kasih</h3>
+                    <p>Talian bantuan kebangsaan Malaysia untuk pelbagai isu termasuk kesihatan mental.</p>
+                    <div class="phone">15999</div>
+                    <div class="tag">24/7</div>
+                </div>
+                <div class="resource-card">
+                    <div class="icon">💬</div>
+                    <h3>Befrienders KL</h3>
+                    <p>Bantuan emosi tanpa nama untuk mereka yang bersedih, tertekan, atau berisiko bunuh diri.</p>
+                    <div class="phone">03-7627 2929</div>
+                    <div class="tag">Setiap Hari, 10pg-10mlm</div>
+                </div>
+                <div class="resource-card">
+                    <div class="icon">🧠</div>
+                    <h3>KKM — Talian HEAL</h3>
+                    <p>Kementerian Kesihatan Malaysia — Talian bantuan psikososial untuk rakyat Malaysia.</p>
+                    <div class="phone">03-2935 9935</div>
+                    <div class="tag">24/7</div>
+                </div>
+                <div class="resource-card">
+                    <div class="icon">🏫</div>
+                    <h3>Unit Kaunseling Universiti</h3>
+                    <p>Dapatkan bantuan kaunselor di universiti anda. Semua IPTA/IPTS ada unit kaunseling.</p>
+                    <p style="margin-top:6px;">Hubungi Pejabat Hal Ehwal Pelajar (HEP) universiti anda untuk temujanji.</p>
+                    <div class="tag">Percuma & Sulit</div>
+                </div>
+                <div class="resource-card">
+                    <div class="icon">💜</div>
+                    <h3>Talian Kesejahteraan MBPK</h3>
+                    <p>Kementerian Pembangunan Wanita, Keluarga dan Masyarakat — bantuan psikologi percuma.</p>
+                    <div class="phone">1-800-88-7999</div>
+                    <div class="tag">24/7</div>
+                </div>
+                <div class="resource-card">
+                    <div class="icon">🌐</div>
+                    <h3>Institusi Kesihatan Mental</h3>
+                    <p>Sumber profesional untuk rawatan lanjut.</p>
+                    <p style="margin-top:6px;">
+                        <a href="https://www.moh.gov.my" target="_blank" style="color:var(--primary-light);">KKM →</a><br>
+                        <a href="https://www.befrienders.org.my" target="_blank" style="color:var(--primary-light);">Befrienders →</a><br>
+                        <a href="https://www.myhealth.gov.my" target="_blank" style="color:var(--primary-light);">MyHealth →</a>
+                    </p>
+                    <div class="tag">Percuma & Sulit</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ ADMIN PAGE ═══════ -->
+    <div class="page" id="pageAdmin">
+        <div class="admin-page">
+            <h1>⚙️ Panel Admin — MindCare Malaysia</h1>
+            <div class="admin-tabs" id="adminTabs">
+                <button class="active" onclick="switchAdminTab('overview')">📊 Overview</button>
+                <button onclick="switchAdminTab('users')">👥 Pengguna</button>
+                <button onclick="switchAdminTab('counselors')">👨‍⚕️ Kaunselor</button>
+                <button onclick="switchAdminTab('appointments')">📅 Temujanji</button>
+                <button onclick="switchAdminTab('reports')">📈 Laporan</button>
+            </div>
+            <div id="adminContent">
+                <p style="color:var(--text-muted);">Loading data admin...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ COUNSELOR PAGE ═══════ -->
+    <div class="page" id="pageCounselor">
+        <div class="admin-page">
+            <h1>👨‍⚕️ Panel Kaunselor</h1>
+            <div class="admin-tabs" id="counselorTabs">
+                <button class="active" onclick="switchCounselorTab('appointments')">📅 Temujanji</button>
+                <button onclick="switchCounselorTab('students')">🎓 Pelajar</button>
+                <button onclick="switchCounselorTab('notes')">📝 Nota Kaunseling</button>
+            </div>
+            <div id="counselorContent">
+                <p style="color:var(--text-muted);">Loading data kaunselor...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ SETTINGS PAGE ═══════ -->
+    <div class="page" id="pageSettings">
+        <div class="settings-page" style="padding:84px 20px 40px;max-width:700px;margin:0 auto;">
+            <h1 style="font-size:28px;font-weight:800;margin-bottom:16px;">⚙️ Tetapan</h1>
+            <div class="glass-card" style="padding:24px;">
+                <div class="input-group">
+                    <label>Nama</label>
+                    <input type="text" id="settingsName" placeholder="Nama anda">
+                </div>
+                <div class="input-group">
+                    <label>Emel Universiti</label>
+                    <input type="email" id="settingsEmail" placeholder="nama@student.university.edu.my">
+                </div>
+                <div class="input-group">
+                    <label>Universiti</label>
+                    <select id="settingsUniversity">
+                        <option value="">Pilih Universiti</option>
+                        <option value="UM">Universiti Malaya (UM)</option>
+                        <option value="UKM">Universiti Kebangsaan Malaysia (UKM)</option>
+                        <option value="USM">Universiti Sains Malaysia (USM)</option>
+                        <option value="UPM">Universiti Putra Malaysia (UPM)</option>
+                        <option value="UTM">Universiti Teknologi Malaysia (UTM)</option>
+                        <option value="UiTM">Universiti Teknologi MARA (UiTM)</option>
+                        <option value="UUM">Universiti Utara Malaysia (UUM)</option>
+                        <option value="UNIMAS">Universiti Malaysia Sarawak (UNIMAS)</option>
+                        <option value="UMS">Universiti Malaysia Sabah (UMS)</option>
+                        <option value="IIUM">Universiti Islam Antarabangsa (IIUM)</option>
+                        <option value="KUIS">Kolej Universiti Islam Antarabangsa (KUIS)</option>
+                        <option value="UniKL">Universiti Kuala Lumpur (UniKL)</option>
+                        <option value="TARUMT">Tunku Abdul Rahman University (TARUMT)</option>
+                        <option value="others">Lain-lain</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">💾 Simpan Tetapan</button>
+                <hr style="border-color:var(--glass-border);margin:24px 0;">
+                <button class="btn btn-danger" onclick="deleteAccount()">🗑️ Padam Akaun & Data</button>
+            </div>
+            <div class="copyright-bar" style="margin-top:20px;">
+                <strong>© 2026 IrfanRizal — MindCare Malaysia</strong> | Hak Cipta Terpelihara
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════
+        // MINDCARE MALAYSIA — Copyright © IrfanRizal2026
+        // Database & Core System
+        // ═══════════════════════════════════════════════════
+
+        // ========== DATABASE ==========
+        const DB = {
+            get(key) { try { return JSON.parse(localStorage.getItem('mc_' + key)); } catch { return null; } },
+            set(key, val) { localStorage.setItem('mc_' + key, JSON.stringify(val)); },
+            get users() { return this.get('users') || []; },
+            set users(v) { this.set('users', v); },
+            get currentUser() { return this.get('current'); },
+            set currentUser(v) { this.set('current', v); },
+            get appointments() { return this.get('appointments') || []; },
+            set appointments(v) { this.set('appointments', v); },
+            get counselorNotes() { return this.get('counselor_notes') || []; },
+            set counselorNotes(v) { this.set('counselor_notes', v); },
+
+            getUserData(username) { return this.users.find(u => u.username === username) || null; },
+
+            updateUserData(username, data) {
+                let users = this.users;
+                const idx = users.findIndex(u => u.username === username);
+                if (idx >= 0) {
+                    users[idx] = { ...users[idx], ...data };
+                    this.users = users;
+                    if (this.currentUser && this.currentUser.username === username) this.currentUser = users[idx];
+                }
+            },
+
+            getMoods(username) { const u = this.getUserData(username); return u ? (u.moods || []) : []; },
+            addMood(username, mood) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const moods = u.moods || [];
+                moods.push(mood);
+                this.updateUserData(username, { moods });
+            },
+            deleteMood(username, idx) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const moods = u.moods || [];
+                moods.splice(idx, 1);
+                this.updateUserData(username, { moods });
+            },
+
+            getJournals(username) { const u = this.getUserData(username); return u ? (u.journals || []) : []; },
+            addJournal(username, entry) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const journals = u.journals || [];
+                journals.push(entry);
+                this.updateUserData(username, { journals });
+            },
+            deleteJournal(username, idx) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const journals = u.journals || [];
+                journals.splice(idx, 1);
+                this.updateUserData(username, { journals });
+            },
+
+            getCareTasks(username) { const u = this.getUserData(username); return u ? (u.careTasks || []) : []; },
+            addCareTask(username, task) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const tasks = u.careTasks || [];
+                tasks.push(task);
+                this.updateUserData(username, { careTasks: tasks });
+            },
+            toggleCareTask(username, idx) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const tasks = u.careTasks || [];
+                if (tasks[idx]) tasks[idx].done = !tasks[idx].done;
+                this.updateUserData(username, { careTasks: tasks });
+            },
+            deleteCareTask(username, idx) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const tasks = u.careTasks || [];
+                tasks.splice(idx, 1);
+                this.updateUserData(username, { careTasks: tasks });
+            },
+
+            getMedications(username) { const u = this.getUserData(username); return u ? (u.medications || []) : []; },
+            addMedication(username, med) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const medications = u.medications || [];
+                medications.push(med);
+                this.updateUserData(username, { medications });
+            },
+            logMedication(username, medIdx) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const medications = u.medications || [];
+                if (medications[medIdx]) {
+                    const logs = medications[medIdx].logs || [];
+                    const today = new Date().toDateString();
+                    const existing = logs.find(l => new Date(l.date).toDateString() === today);
+                    if (existing) existing.taken = !existing.taken;
+                    else logs.push({ date: Date.now(), taken: true });
+                    medications[medIdx].logs = logs;
+                    this.updateUserData(username, { medications });
+                }
+            },
+            deleteMedication(username, idx) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const medications = u.medications || [];
+                medications.splice(idx, 1);
+                this.updateUserData(username, { medications });
+            },
+
+            getMeditationStats(username) {
+                const u = this.getUserData(username);
+                return u ? (u.meditation || { totalMinutes: 0, sessions: 0 }) : { totalMinutes: 0, sessions: 0 };
+            },
+            addMeditationSession(username, minutes) {
+                const u = this.getUserData(username);
+                if (!u) return;
+                const med = u.meditation || { totalMinutes: 0, sessions: 0 };
+                med.totalMinutes += minutes;
+                med.sessions += 1;
+                this.updateUserData(username, { meditation: med });
+            },
+
+            getSettings(username) {
+                const u = this.getUserData(username);
+                return u ? (u.settings || { name: username, email: '', university: '' }) : { name: username, email: '', university: '' };
+            },
+            updateSettings(username, settings) { this.updateUserData(username, { settings }); },
+
+            // Admin specific
+            getAllUsers() { return this.users; },
+            getCounselors() { return this.users.filter(u => u.role === 'counselor'); },
+            getStudents() { return this.users.filter(u => u.role === 'student'); },
+            getAdmins() { return this.users.filter(u => u.role === 'admin'); },
+        };
+
+        // ========== STATE ==========
+        let currentUser = null;
+        let selectedMood = null;
+        let moodChart = null;
+        let meditationInterval = null;
+        let meditationRemaining = 300;
+        let meditationTotal = 300;
+        let meditationRunning = false;
+        let breathInterval = null;
+        let breathRunning = false;
+        let breathPhase = 'in';
+        let breathCount = 4;
+        let breathPattern = { in: 4, hold: 4, out: 4, holdOut: 4 };
+        let currentAffirmationCategory = 'all';
+        let careFilter = 'all';
+        let medFilter = 'all';
+
+        // ========== AFFIRMATIONS ==========
+        const AFFIRMATIONS = {
+            'self-love': [
+                "Saya berhak untuk disayangi dan dihormati.",
+                "Saya menghormati keperluan dan perasaan diri sendiri.",
+                "Saya cukup, seadanya.",
+                "Nilai diri saya tidak ditentukan oleh orang lain.",
+                "Saya memilih untuk baik pada diri sendiri hari ini.",
+                "Saya layak mendapat semua perkara baik dalam hidup.",
+                "Saya menerima diri sendiri tanpa syarat.",
+                "Saya bangga dengan siapa diri saya sekarang.",
+                "Saya layak untuk gembira dan damai.",
+                "Saya cukup sempurna dengan segala kelebihan dan kekurangan."
+            ],
+            'anxiety': [
+                "Saya selamat pada saat ini.",
+                "Perasaan ini akan berlalu. Saya pernah lalui sebelum ini.",
+                "Saya tarik nafas tenang, hembuskan keresahan.",
+                "Saya lebih kuat daripada kebimbangan saya.",
+                "Saya lepaskan apa yang tidak boleh saya kawal.",
+                "Fikiran saya tenang, hati saya damai.",
+                "Saya percaya pada diri sendiri untuk hadapi apa jua cabaran.",
+                "Saya berakar, berpusat, dan hadir pada masa kini.",
+                "Kebimbangan tidak menentukan siapa saya.",
+                "Dengan setiap nafas, saya lepaskan kerisauan."
+            ],
+            'strength': [
+                "Saya berdaya tahan dan mampu hadapi cabaran.",
+                "Saya telah bertahan dari segala yang hidup berikan setakat ini.",
+                "Perjuangan saya menjadikan saya lebih kuat dan bijak.",
+                "Saya mempunyai kekuatan untuk hadapi sebarang rintangan.",
+                "Saya lebih berani dari yang saya sangka, lebih kuat dari yang saya nampak.",
+                "Setiap cabaran adalah peluang untuk berkembang.",
+                "Saya boleh lakukan perkara yang sukar.",
+                "Kekuatan dalaman saya tiada batasan.",
+                "Saya bangkit setiap kali jatuh.",
+                "Saya berkuasa tanpa batas."
+            ],
+            'gratitude': [
+                "Saya bersyukur untuk segala nikmat dalam hidup.",
+                "Saya hargai kegembiraan kecil yang menceriakan hari.",
+                "Syukur memenuhi hati dan mengubah perspektif saya.",
+                "Saya berterima kasih pada tubuh yang membawa saya melalui hidup.",
+                "Setiap hari membawa alasan baru untuk bersyukur.",
+                "Saya pilih untuk fokus pada apa yang saya ada, bukan yang tiada.",
+                "Hati saya melimpah dengan kesyukuran.",
+                "Saya hargai insan yang menyokong dan menguatkan saya.",
+                "Syukur menjadikan apa yang ada cukup.",
+                "Saya mencari kegembiraan pada saat ini."
+            ],
+            'peace': [
+                "Saya tenang dengan perjalanan hidup saya.",
+                "Ketenangan mengalir dalam diri bak sungai yang tenang.",
+                "Saya cipta ruang untuk ketenangan dan diam.",
+                "Fikiran saya adalah tempat perlindungan yang damai.",
+                "Saya lepaskan apa yang tidak lagi berguna.",
+                "Ketenangan bermula dengan saya.",
+                "Saya pilih damai daripada kekacauan.",
+                "Saya berpusat di mata setiap badai.",
+                "Ketenangan bersemayam di dalam hati saya.",
+                "Saya memancarkan kedamaian dan harmoni."
+            ],
+            'study': [
+                "Saya mampu belajar dan memahami perkara baru.",
+                "Setiap usaha belajar adalah pelaburan untuk masa depan.",
+                "Saya fokus dan bertenaga semasa belajar.",
+                "Kegagalan adalah sebahagian daripada proses pembelajaran.",
+                "Saya bertambah bijak setiap hari.",
+                "Tekun dan usaha saya akan berbuah hasil.",
+                "Saya mampu hadapi peperiksaan dengan tenang dan yakin.",
+                "Ilmu adalah cahaya yang menerangi jalan hidup.",
+                "Saya bersyukur atas peluang untuk belajar.",
+                "Belajar itu satu perjalanan, bukan perlumbaan."
+            ]
+        };
+        const ALL_AFFIRMATIONS = Object.values(AFFIRMATIONS).flat();
+
+        // ========== DEFAULT SELF-CARE TASKS ==========
+        const DEFAULT_CARE_TASKS = [
+            { name: 'Minum 8 gelas air', desc: 'Hidratkan badan', category: 'fizikal', done: false, added: Date.now() },
+            { name: 'Berjalan kaki 10 minit', desc: 'Udara segar dan pergerakan', category: 'fizikal', done: false, added: Date.now() },
+            { name: 'Ambil vitamin/suplemen', desc: 'Jaga kesihatan', category: 'fizikal', done: false, added: Date.now() },
+            { name: 'Tidur 7-8 jam', desc: 'Rehat yang cukup', category: 'fizikal', done: false, added: Date.now() },
+            { name: 'Ambil nafas dalam-dalam', desc: '5 minit pernafasan mindfull', category: 'mental', done: false, added: Date.now() },
+            { name: 'Baca buku/artikel', desc: 'Ilmu baru setiap hari', category: 'mental', done: false, added: Date.now() },
+            { name: 'Kurangkan skrin 30 minit', desc: 'Detoks digital', category: 'mental', done: false, added: Date.now() },
+            { name: 'Tulis 3 perkara syukur', desc: 'Amalan penghargaan', category: 'emosi', done: false, added: Date.now() },
+            { name: 'Kata satu kebaikan pada diri', desc: 'Hargai diri sendiri', category: 'emosi', done: false, added: Date.now() },
+            { name: 'Dengar muzik kegemaran', desc: 'Bersantai', category: 'emosi', done: false, added: Date.now() },
+            { name: 'Hubungi kawan/keluarga', desc: 'Jalin hubungan', category: 'sosial', done: false, added: Date.now() },
+            { name: 'Buat nota ulangkaji', desc: 'Kemaskini pelajaran', category: 'akademik', done: false, added: Date.now() },
+            { name: 'Siapkan assignment', desc: 'Kerja kursus', category: 'akademik', done: false, added: Date.now() },
+            { name: 'Bersedia untuk kelas esok', desc: 'Persediaan akademik', category: 'akademik', done: false, added: Date.now() }
+        ];
+
+        // ========== TOAST ==========
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✅', error: '❌', info: '💡', warning: '⚠️' };
+            toast.innerHTML = `${icons[type] || '💡'} ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3500);
+        }
+
+        // ========== NAVIGATION ==========
+        function navigate(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const el = document.getElementById('page' + page.charAt(0).toUpperCase() + page.slice(1));
+            if (el) el.classList.add('active');
+
+            document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.remove('active'));
+            const link = document.querySelector(`.nav-links a[data-page="${page}"]`);
+            if (link) link.classList.add('active');
+
+            if (page === 'dashboard') refreshDashboard();
+            if (page === 'mood') renderMoodHistory();
+            if (page === 'journal') renderJournals();
+            if (page === 'medication') renderMedications();
+            if (page === 'selfcare') renderCareTasks();
+            if (page === 'meditation') updateMeditationStats();
+            if (page === 'admin') renderAdminPanel();
+            if (page === 'counselor') renderCounselorPanel();
+            if (page === 'affirmations') { if (!document.getElementById('affirmationText').innerText.includes('"')) newAffirmation(); }
+            if (page === 'settings') loadSettings();
+        }
+
+        // ========== AUTH ==========
+        function showAuth(mode) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('pageAuth').classList.add('active');
+            renderAuth(mode);
+        }
+
+        function renderAuth(mode) {
+            const container = document.getElementById('authContent');
+            const isLogin = mode === 'login';
+            container.innerHTML = `
+                <div style="text-align:center;margin-bottom:16px;">
+                    <div style="font-size:40px;">🧠</div>
+                    <h1>${isLogin ? 'Selamat Kembali' : 'Daftar Akaun Baru'}</h1>
+                    <div class="subtitle">${isLogin ? 'Log masuk untuk teruskan perjalanan' : 'Cipta akaun percuma untuk mula menggunakan MindCare'}</div>
+                </div>
+                <div class="auth-error" id="authError"></div>
+                ${isLogin ? '' : `
+                <div class="auth-role-select">
+                    <button onclick="selectAuthRole('student')" class="active" data-role="student">🎓 Pelajar</button>
+                    <button onclick="selectAuthRole('counselor')" data-role="counselor">👨‍⚕️ Kaunselor</button>
+                    <button onclick="selectAuthRole('admin')" data-role="admin">⚙️ Admin</button>
+                </div>
+                `}
+                <form onsubmit="handleAuth(event, '${mode}')">
+                    ${isLogin ? '' : `
+                    <div class="input-group">
+                        <label>Nama Penuh</label>
+                        <input type="text" id="authName" placeholder="Nama anda" required>
+                    </div>
+                    `}
+                    <div class="input-group">
+                        <label>ID Pengguna</label>
+                        <input type="text" id="authUsername" placeholder="contoh: A123456" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Kata Laluan</label>
+                        <input type="password" id="authPassword" placeholder="Masukkan kata laluan" required>
+                    </div>
+                    ${isLogin ? '' : `
+                    <div class="input-group">
+                        <label>Sahkan Kata Laluan</label>
+                        <input type="password" id="authConfirm" placeholder="Sahkan kata laluan" required>
+                    </div>
+                    `}
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">${isLogin ? '🚀 Log Masuk' : '📝 Daftar Akaun'}</button>
+                </form>
+                <div class="auth-switch">
+                    ${isLogin ? "Tiada akaun? <a onclick=\"showAuth('signup')\">Daftar Sekarang</a>" : "Sudah ada akaun? <a onclick=\"showAuth('login')\">Log Masuk</a>"}
+                </div>
+                <div style="text-align:center;margin-top:12px;font-size:11px;color:var(--text-muted);">
+                    © 2026 IrfanRizal — MindCare Malaysia
+                </div>
+            `;
+            if (!isLogin) {
+                document.getElementById('authName').value = '';
+                selectAuthRole('student');
+            }
+        }
+
+        let selectedRole = 'student';
+        function selectAuthRole(role) {
+            selectedRole = role;
+            document.querySelectorAll('.auth-role-select button').forEach(b => {
+                b.classList.remove('active');
+                if (b.dataset.role === role) b.classList.add('active');
+            });
+        }
+
+        function handleAuth(e, mode) {
+            e.preventDefault();
+            const errorEl = document.getElementById('authError');
+            errorEl.classList.remove('show');
+            errorEl.textContent = '';
+
+            const username = document.getElementById('authUsername').value.trim();
+            const password = document.getElementById('authPassword').value;
+
+            if (mode === 'signup') {
+                const name = document.getElementById('authName').value.trim();
+                const confirm = document.getElementById('authConfirm').value;
+                if (!name) { errorEl.textContent = 'Sila masukkan nama.'; errorEl.classList.add('show'); return; }
+                if (password !== confirm) { errorEl.textContent = 'Kata laluan tidak sepadan.'; errorEl.classList.add('show'); return; }
+                if (password.length < 4) { errorEl.textContent = 'Kata laluan mesti sekurang-kurangnya 4 aksara.'; errorEl.classList.add('show'); return; }
+                if (DB.users.find(u => u.username === username)) { errorEl.textContent = 'ID pengguna sudah wujud. Sila pilih yang lain.'; errorEl.classList.add('show'); return; }
+
+                const role = selectedRole || 'student';
+                const newUser = {
+                    username, password, name: name || username, role,
+                    createdAt: new Date().toISOString(),
+                    moods: [], journals: [], careTasks: JSON.parse(JSON.stringify(DEFAULT_CARE_TASKS)),
+                    medications: [],
+                    meditation: { totalMinutes: 0, sessions: 0 },
+                    settings: { name: name || username, email: '', university: '' }
+                };
+                const users = DB.users;
+                users.push(newUser);
+                DB.users = users;
+                DB.currentUser = newUser;
+                loginUser(newUser);
+                showToast('Akaun berjaya didaftarkan! Selamat datang ke MindCare Malaysia 🎉', 'success');
+            } else {
+                const user = DB.users.find(u => u.username === username && u.password === password);
+                if (!user) { errorEl.textContent = 'ID pengguna atau kata laluan salah.'; errorEl.classList.add('show'); return; }
+                DB.currentUser = user;
+                loginUser(user);
+                const name = user.settings?.name || user.name || user.username;
+                showToast(`Selamat kembali, ${name}! 🌟`, 'success');
+            }
+        }
+
+        function loginUser(user) {
+            currentUser = user;
+            document.getElementById('navbar').style.display = 'flex';
+            document.getElementById('announcementBar').style.display = 'block';
+            const name = user.settings?.name || user.name || user.username;
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+            const roleBadge = document.getElementById('userRoleBadge');
+            roleBadge.textContent = user.role || 'student';
+            roleBadge.className = 'role-badge ' + (user.role || 'student');
+
+            // Show admin/counselor nav links
+            if (user.role === 'admin') document.getElementById('navAdmin').style.display = '';
+            else document.getElementById('navAdmin').style.display = 'none';
+            if (user.role === 'counselor' || user.role === 'admin') document.getElementById('navCounselor').style.display = '';
+            else document.getElementById('navCounselor').style.display = 'none';
+
+            navigate('dashboard');
+            setTimeout(() => document.getElementById('crisisBanner').classList.add('show'), 3000);
+            refreshDashboard();
+        }
+
+        function handleLogout() {
+            DB.currentUser = null;
+            currentUser = null;
+            document.getElementById('navbar').style.display = 'none';
+            document.getElementById('announcementBar').style.display = 'none';
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('pageLanding').classList.add('active');
+            document.getElementById('crisisBanner').classList.remove('show');
+            document.getElementById('navAdmin').style.display = 'none';
+            document.getElementById('navCounselor').style.display = 'none';
+            showToast('Berjaya log keluar. Jaga diri! 💚', 'info');
+        }
+
+        function closeCrisisBanner() { document.getElementById('crisisBanner').classList.remove('show'); }
+
+        // ========== DASHBOARD ==========
+        function refreshDashboard() {
+            if (!currentUser) return;
+            const u = currentUser.username;
+            const settings = DB.getSettings(u);
+            const name = settings.name || currentUser.name || u;
+            document.getElementById('dashWelcome').textContent = `Selamat kembali, ${name} 🌟`;
+
+            const moods = DB.getMoods(u);
+            const journals = DB.getJournals(u);
+            const medStats = DB.getMeditationStats(u);
+            const tasks = DB.getCareTasks(u);
+            const meds = DB.getMedications(u);
+
+            const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+            document.getElementById('statMood').textContent = moods.filter(m => m.timestamp >= weekAgo).length;
+            document.getElementById('statJournal').textContent = journals.length;
+            document.getElementById('statMeditation').textContent = (medStats.totalMinutes || 0) + ' min';
+
+            // Medication adherence today
+            const today = new Date().toDateString();
+            const todayMeds = meds.filter(m => {
+                const logs = m.logs || [];
+                return logs.some(l => new Date(l.date).toDateString() === today && l.taken);
+            });
+            document.getElementById('statMed').textContent = todayMeds.length + '/' + meds.length;
+
+            // Self-care today progress
+            const todayTasks = tasks.filter(t => new Date(t.added || Date.now()).toDateString() === today);
+            const doneToday = todayTasks.filter(t => t.done).length;
+            const pct = todayTasks.length > 0 ? Math.round((doneToday / todayTasks.length) * 100) : 0;
+            document.getElementById('statSelfcare').textContent = pct + '%';
+
+            renderMoodChart();
+
+            const recentContainer = document.getElementById('recentJournal');
+            if (journals.length === 0) recentContainer.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">Belum ada catatan. Mula menulis!</p>';
+            else {
+                const recent = journals.slice(-3).reverse();
+                recentContainer.innerHTML = recent.map(e => `
+                    <div style="padding:10px 0;border-bottom:1px solid var(--glass-border);">
+                        <div style="font-size:13px;font-weight:600;">${e.title}</div>
+                        <div style="font-size:11px;color:var(--text-muted);">${new Date(e.timestamp).toLocaleDateString('ms-MY')} · ${e.content.substring(0, 60)}${e.content.length > 60 ? '...' : ''}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Affirmation
+            if (!document.getElementById('dashAffirmation').innerText.includes('"')) {
+                const rand = ALL_AFFIRMATIONS[Math.floor(Math.random() * ALL_AFFIRMATIONS.length)];
+                document.getElementById('dashAffirmation').innerHTML = `"${rand}"`;
+            }
+        }
+
+        function renderMoodChart() {
+            if (!currentUser) return;
+            const moods = DB.getMoods(currentUser.username);
+            const days = [];
+            const scores = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                days.push(d.toLocaleDateString('ms-MY', { weekday: 'short' }));
+                const dayMoods = moods.filter(m => new Date(m.timestamp).toDateString() === d.toDateString());
+                const avg = dayMoods.length > 0 ? dayMoods.reduce((s, m) => s + m.score, 0) / dayMoods.length : 0;
+                scores.push(avg);
+            }
+            const ctx = document.getElementById('moodChart').getContext('2d');
+            if (moodChart) moodChart.destroy();
+            moodChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Skor Mood',
+                        data: scores,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59,130,246,0.1)',
+                        fill: true, tension: 0.4,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#3b82f6',
+                        pointRadius: 4, borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { min: 0, max: 5, ticks: { stepSize: 1, color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+                        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // ========== QUICK MOOD ==========
+        function quickLogMood(score) {
+            if (!currentUser) return;
+            const emojis = ['', '😞', '😕', '😐', '🙂', '😄'];
+            const moods = DB.getMoods(currentUser.username);
+            const today = new Date().toDateString();
+            const todayMood = moods.find(m => new Date(m.timestamp).toDateString() === today);
+            if (todayMood) {
+                const idx = moods.indexOf(todayMood);
+                DB.deleteMood(currentUser.username, idx);
+            }
+            DB.addMood(currentUser.username, { score, emoji: emojis[score], note: '', timestamp: Date.now() });
+            showToast(`Mood dicatat: ${emojis[score]}`, 'success');
+            refreshDashboard();
+        }
+
+        // ========== MOOD PAGE ==========
+        function selectMood(score) {
+            selectedMood = score;
+            document.querySelectorAll('#moodSelector .mood-btn').forEach(btn => {
+                btn.className = 'mood-btn';
+                if (parseInt(btn.dataset.mood) === score) btn.classList.add('selected-mood-' + score);
+            });
+        }
+
+        function saveMood() {
+            if (!currentUser) { showToast('Sila log masuk dahulu.', 'error'); return; }
+            if (!selectedMood) { showToast('Sila pilih mood.', 'error'); return; }
+            const emojis = ['', '😞', '😕', '😐', '🙂', '😄'];
+            const note = document.getElementById('moodNote').value.trim();
+            DB.addMood(currentUser.username, { score: selectedMood, emoji: emojis[selectedMood], note, timestamp: Date.now() });
+            showToast(`Mood disimpan: ${emojis[selectedMood]}`, 'success');
+            document.getElementById('moodNote').value = '';
+            selectedMood = null;
+            document.querySelectorAll('#moodSelector .mood-btn').forEach(b => b.className = 'mood-btn');
+            renderMoodHistory();
+            refreshDashboard();
+        }
+
+        function renderMoodHistory() {
+            if (!currentUser) return;
+            const moods = DB.getMoods(currentUser.username);
+            const list = document.getElementById('moodList');
+            if (moods.length === 0) { list.innerHTML = '<p style="color:var(--text-muted);">Belum ada mood dicatat. Mula tracking!</p>'; return; }
+            const labels = ['', 'Sangat Buruk', 'Buruk', 'OK', 'Baik', 'Sangat Baik'];
+            list.innerHTML = moods.slice().reverse().map((m, idx) => {
+                const realIdx = moods.length - 1 - idx;
+                return `
+                    <div class="mood-entry fade-in">
+                        <div class="mood-emoji">${m.emoji}</div>
+                        <div class="mood-detail">
+                            <div class="date">${new Date(m.timestamp).toLocaleString('ms-MY')}</div>
+                            <div class="note">${labels[m.score]}${m.note ? ' — ' + m.note : ''}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteMood(${realIdx})">✕</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteMood(idx) {
+            if (!currentUser) return;
+            if (confirm('Padam catatan mood ini?')) {
+                DB.deleteMood(currentUser.username, idx);
+                renderMoodHistory();
+                refreshDashboard();
+                showToast('Catatan mood dipadam.', 'info');
+            }
+        }
+
+        // ========== JOURNAL ==========
+        function showNewEntryModal() {
+            const modal = document.getElementById('modalOverlay');
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <h2 style="font-weight:800;margin-bottom:16px;">✏️ Catatan Jurnal Baru</h2>
+                <div class="input-group">
+                    <label>Tajuk</label>
+                    <input type="text" id="modalJournalTitle" placeholder="Tajuk catatan..." style="width:100%;">
+                </div>
+                <div class="input-group">
+                    <label>Isi Catatan</label>
+                    <textarea id="modalJournalContent" placeholder="Tulis luahan hati anda. Ruang ini selamat..." rows="6" style="width:100%;"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="saveJournalEntry()">💾 Simpan Catatan</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+
+        function saveJournalEntry() {
+            if (!currentUser) { showToast('Sila log masuk.', 'error'); return; }
+            const title = document.getElementById('modalJournalTitle').value.trim();
+            const content = document.getElementById('modalJournalContent').value.trim();
+            if (!title || !content) { showToast('Sila isi tajuk dan kandungan.', 'error'); return; }
+            DB.addJournal(currentUser.username, { title, content, timestamp: Date.now() });
+            closeModal();
+            renderJournals();
+            refreshDashboard();
+            showToast('Catatan jurnal disimpan! 📝', 'success');
+        }
+
+        function renderJournals() {
+            if (!currentUser) return;
+            const journals = DB.getJournals(currentUser.username);
+            const container = document.getElementById('journalEntries');
+            if (journals.length === 0) { container.innerHTML = '<p style="color:var(--text-muted);margin-top:20px;">📭 Belum ada catatan jurnal. Mula menulis cerita anda.</p>'; return; }
+            container.innerHTML = journals.slice().reverse().map((e, idx) => {
+                const realIdx = journals.length - 1 - idx;
+                const date = new Date(e.timestamp);
+                return `
+                    <div class="journal-entry fade-in">
+                        <div class="entry-header">
+                            <div class="entry-title">${e.title}</div>
+                            <div class="entry-date">${date.toLocaleDateString('ms-MY')}</div>
+                        </div>
+                        <div class="entry-body">${e.content}</div>
+                        <div class="entry-actions">
+                            <button onclick="viewJournalEntry(${realIdx})">👁️ Baca</button>
+                            <button class="del-entry" onclick="deleteJournalEntry(${realIdx})">🗑️ Padam</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewJournalEntry(idx) {
+            if (!currentUser) return;
+            const journals = DB.getJournals(currentUser.username);
+            const entry = journals[idx];
+            if (!entry) return;
+            const modal = document.getElementById('modalOverlay');
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <h2 style="font-weight:800;margin-bottom:4px;">${entry.title}</h2>
+                <div style="color:var(--text-muted);font-size:12px;margin-bottom:16px;">${new Date(entry.timestamp).toLocaleString('ms-MY')}</div>
+                <div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${entry.content}</div>
+                <div style="margin-top:20px;"><button class="btn btn-secondary btn-sm" onclick="closeModal()">Tutup</button></div>
+            `;
+            modal.classList.add('show');
+        }
+
+        function deleteJournalEntry(idx) {
+            if (!currentUser) return;
+            if (confirm('Padam catatan jurnal ini?')) {
+                DB.deleteJournal(currentUser.username, idx);
+                renderJournals();
+                refreshDashboard();
+                showToast('Catatan jurnal dipadam.', 'info');
+            }
+        }
+
+        // ========== MEDICATION ==========
+        function showAddMedicationModal() {
+            const modal = document.getElementById('modalOverlay');
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <h2 style="font-weight:800;margin-bottom:16px;">💊 Tambah Ubat Baru</h2>
+                <div class="input-group">
+                    <label>Nama Ubat</label>
+                    <input type="text" id="medName" placeholder="Contoh: Sertraline 50mg" style="width:100%;">
+                </div>
+                <div class="input-group">
+                    <label>Dos</label>
+                    <input type="text" id="medDosage" placeholder="Contoh: 1 biji pagi, 1 biji malam" style="width:100%;">
+                </div>
+                <div class="input-group">
+                    <label>Waktu</label>
+                    <input type="text" id="medTime" placeholder="Contoh: 8:00 AM, 8:00 PM" style="width:100%;">
+                </div>
+                <div class="input-group">
+                    <label>Kekerapan</label>
+                    <select id="medFrequency" style="width:100%;">
+                        <option value="daily">Setiap Hari</option>
+                        <option value="twice">Dua Kali Sehari</option>
+                        <option value="weekly">Setiap Minggu</option>
+                        <option value="as-needed">Bila Perlu (PRN)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveMedication()">💾 Simpan Ubat</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        function saveMedication() {
+            if (!currentUser) return;
+            const name = document.getElementById('medName').value.trim();
+            const dosage = document.getElementById('medDosage').value.trim();
+            const time = document.getElementById('medTime').value.trim();
+            const frequency = document.getElementById('medFrequency').value;
+            if (!name) { showToast('Sila masukkan nama ubat.', 'error'); return; }
+            DB.addMedication(currentUser.username, { name, dosage, time, frequency, logs: [], added: Date.now() });
+            closeModal();
+            renderMedications();
+            showToast('💊 Ubat ditambah!', 'success');
+        }
+
+        function renderMedications() {
+            if (!currentUser) return;
+            let meds = DB.getMedications(currentUser.username);
+            const today = new Date().toDateString();
+
+            if (medFilter === 'today') meds = meds.filter(m => (m.logs || []).some(l => new Date(l.date).toDateString() === today));
+            if (medFilter === 'missed') meds = meds.filter(m => !(m.logs || []).some(l => new Date(l.date).toDateString() === today && l.taken));
+
+            const container = document.getElementById('medicationList');
+            if (meds.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-muted);">Tiada ubat. Tambah ubat anda di atas! 💊</p>';
+                updateMedStats();
+                return;
+            }
+
+            container.innerHTML = meds.map((m, idx) => {
+                const allMeds = DB.getMedications(currentUser.username);
+                const realIdx = allMeds.findIndex(x => x.name === m.name && x.added === m.added);
+                const logs = m.logs || [];
+                const todayLog = logs.find(l => new Date(l.date).toDateString() === today);
+                const taken = todayLog ? todayLog.taken : false;
+                const status = taken ? 'taken' : 'pending';
+                return `
+                    <div class="med-card">
+                        <div class="med-icon" style="background:rgba(59,130,246,0.15);">💊</div>
+                        <div class="med-info">
+                            <div class="med-name">${m.name}</div>
+                            <div class="med-detail">${m.dosage || 'Dos: -'} | ${m.frequency || '-'}</div>
+                            ${m.time ? `<div class="med-time">⏰ ${m.time}</div>` : ''}
+                        </div>
+                        <button class="med-status ${status}" onclick="logMedication(${realIdx})">
+                            ${taken ? '✅ Diambil' : '⏳ Belum'}
+                        </button>
+                        <button class="delete-btn" onclick="event.stopPropagation();if(confirm('Padam ubat ini?')){deleteMedication(${realIdx})}" style="color:var(--danger);background:none;border:none;cursor:pointer;font-size:14px;opacity:0.5;">✕</button>
+                    </div>
+                `;
+            }).join('');
+            updateMedStats();
+        }
+
+        function logMedication(idx) {
+            if (!currentUser) return;
+            DB.logMedication(currentUser.username, idx);
+            renderMedications();
+            refreshDashboard();
+            const allMeds = DB.getMedications(currentUser.username);
+            const med = allMeds[idx];
+            showToast(`💊 ${med.name} — Diambil!`, 'success');
+        }
+
+        function deleteMedication(idx) {
+            if (!currentUser) return;
+            DB.deleteMedication(currentUser.username, idx);
+            renderMedications();
+            refreshDashboard();
+            showToast('Ubat dipadam.', 'info');
+        }
+
+        function filterMedications(filter) {
+            medFilter = filter;
+            document.querySelectorAll('#medicationList + div button, .btn-secondary').forEach(b => b.classList.remove('active'));
+            const btns = document.querySelectorAll('.medication-page .btn-secondary');
+            btns.forEach(b => {
+                if (b.textContent.includes('Semua') && filter === 'all') b.classList.add('active');
+                if (b.textContent.includes('Hari Ini') && filter === 'today') b.classList.add('active');
+                if (b.textContent.includes('Terlepas') && filter === 'missed') b.classList.add('active');
+            });
+            renderMedications();
+        }
+
+        function updateMedStats() {
+            if (!currentUser) return;
+            const meds = DB.getMedications(currentUser.username);
+            const today = new Date().toDateString();
+            let taken = 0, streak = 0;
+            meds.forEach(m => {
+                const logs = m.logs || [];
+                if (logs.some(l => new Date(l.date).toDateString() === today && l.taken)) taken++;
+            });
+            const total = meds.length || 1;
+            const pct = Math.round((taken / total) * 100);
+            document.getElementById('medAdherence').textContent = pct + '%';
+
+            // Calculate streak (consecutive days with >0 meds taken)
+            let checkDate = new Date();
+            for (let i = 0; i < 365; i++) {
+                const dStr = checkDate.toDateString();
+                let anyTaken = false;
+                meds.forEach(m => {
+                    const logs = m.logs || [];
+                    if (logs.some(l => new Date(l.date).toDateString() === dStr && l.taken)) anyTaken = true;
+                });
+                if (anyTaken) streak++;
+                else break;
+                checkDate.setDate(checkDate.getDate() - 1);
+            }
+            document.getElementById('medStreak').textContent = streak;
+        }
+
+        // ========== MEDITATION ==========
+        function setMeditationDuration(minutes) {
+            meditationTotal = minutes * 60;
+            meditationRemaining = meditationTotal;
+            document.getElementById('medTimerDisplay').textContent = formatTime(meditationRemaining);
+            document.querySelectorAll('#medPresets button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function toggleMeditation() {
+            if (meditationRunning) pauseMeditation();
+            else startMeditation();
+        }
+
+        function startMeditation() {
+            if (!currentUser) { showToast('Sila log masuk untuk track meditasi.', 'error'); return; }
+            if (meditationRemaining <= 0) meditationRemaining = meditationTotal;
+            meditationRunning = true;
+            document.getElementById('medStartBtn').textContent = '⏸ Jeda';
+            document.getElementById('medState').textContent = '🧘 Meditasi...';
+            document.getElementById('meditationCircle').classList.remove('paused');
+            meditationInterval = setInterval(() => {
+                meditationRemaining--;
+                document.getElementById('medTimerDisplay').textContent = formatTime(meditationRemaining);
+                if (meditationRemaining <= 0) completeMeditation();
+            }, 1000);
+        }
+
+        function pauseMeditation() {
+            meditationRunning = false;
+            clearInterval(meditationInterval);
+            document.getElementById('medStartBtn').textContent = '▶ Sambung';
+            document.getElementById('medState').textContent = '⏸ Dijedakan';
+            document.getElementById('meditationCircle').classList.add('paused');
+        }
+
+        function completeMeditation() {
+            clearInterval(meditationInterval);
+            meditationRunning = false;
+            const minutes = Math.round(meditationTotal / 60);
+            DB.addMeditationSession(currentUser.username, minutes);
+            document.getElementById('medStartBtn').textContent = '▶ Mula';
+            document.getElementById('medState').textContent = '✨ Selesai! 🧘';
+            document.getElementById('meditationCircle').classList.add('paused');
+            updateMeditationStats();
+            showToast(`🧘 Meditasi selesai! (${minutes} min) Bagus!`, 'success');
+            if (navigator.vibrate) navigator.vibrate(200);
+        }
+
+        function resetMeditation() {
+            clearInterval(meditationInterval);
+            meditationRunning = false;
+            meditationRemaining = meditationTotal;
+            document.getElementById('medTimerDisplay').textContent = formatTime(meditationRemaining);
+            document.getElementById('medStartBtn').textContent = '▶ Mula';
+            document.getElementById('medState').textContent = 'Klik untuk mula';
+            document.getElementById('meditationCircle').classList.add('paused');
+        }
+
+        function updateMeditationStats() {
+            if (!currentUser) return;
+            const stats = DB.getMeditationStats(currentUser.username);
+            document.getElementById('totalMedMinutes').textContent = stats.totalMinutes || 0;
+            document.getElementById('totalMedSessions').textContent = stats.sessions || 0;
+        }
+
+        // ========== BREATHING ==========
+        function setBreathingPattern(pattern) {
+            const patterns = {
+                'box': { in: 4, hold: 4, out: 4, holdOut: 4 },
+                'relaxing': { in: 4, hold: 7, out: 8, holdOut: 0 },
+                'calm': { in: 4, hold: 2, out: 4, holdOut: 0 }
+            };
+            breathPattern = patterns[pattern] || patterns.box;
+            document.querySelectorAll('#breathPresets button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            resetBreathing();
+        }
+
+        function toggleBreathing() {
+            if (breathRunning) pauseBreathing();
+            else startBreathing();
+        }
+
+        function startBreathing() {
+            breathRunning = true;
+            document.getElementById('breathStartBtn').textContent = '⏸ Jeda';
+            breathPhase = 'in';
+            breathCount = breathPattern.in;
+            updateBreathDisplay();
+            breathInterval = setInterval(() => {
+                breathCount--;
+                updateBreathDisplay();
+                if (breathCount <= 0) {
+                    switch (breathPhase) {
+                        case 'in': breathPhase = breathPattern.hold > 0 ? 'hold' : 'out'; breathCount = breathPattern.hold > 0 ? breathPattern.hold : breathPattern.out; break;
+                        case 'hold': breathPhase = 'out'; breathCount = breathPattern.out; break;
+                        case 'out': breathPhase = breathPattern.holdOut > 0 ? 'holdOut' : 'in'; breathCount = breathPattern.holdOut > 0 ? breathPattern.holdOut : breathPattern.in; break;
+                        case 'holdOut': breathPhase = 'in'; breathCount = breathPattern.in; break;
+                    }
+                    updateBreathDisplay();
+                }
+            }, 1000);
+        }
+
+        function pauseBreathing() {
+            breathRunning = false;
+            clearInterval(breathInterval);
+            document.getElementById('breathStartBtn').textContent = '▶ Sambung';
+        }
+
+        function resetBreathing() {
+            clearInterval(breathInterval);
+            breathRunning = false;
+            breathPhase = 'in';
+            breathCount = breathPattern.in;
+            document.getElementById('breathStartBtn').textContent = '▶ Mula';
+            updateBreathDisplay();
+        }
+
+        function updateBreathDisplay() {
+            const circle = document.getElementById('breathingCircle');
+            circle.className = 'breath-circle';
+            const phaseMap = {
+                'in': { text: 'Tarik Nafas', cls: 'inhale' },
+                'hold': { text: 'Tahan', cls: 'hold-breath' },
+                'out': { text: 'Hembus Nafas', cls: 'exhale' },
+                'holdOut': { text: 'Tahan', cls: 'hold-breath' }
+            };
+            const p = phaseMap[breathPhase] || phaseMap['in'];
+            document.getElementById('breathPhase').textContent = p.text;
+            document.getElementById('breathCount').textContent = breathCount;
+            circle.classList.add(p.cls);
+        }
+
+        // ========== SELF-CARE ==========
+        function addCareTask() {
+            if (!currentUser) { showToast('Sila log masuk.', 'error'); return; }
+            const name = document.getElementById('newCareTask').value.trim();
+            if (!name) { showToast('Sila masukkan nama tugas.', 'error'); return; }
+            const category = document.getElementById('newCareCategory').value;
+            DB.addCareTask(currentUser.username, { name, desc: '', category, done: false, added: Date.now() });
+            document.getElementById('newCareTask').value = '';
+            renderCareTasks();
+            refreshDashboard();
+            showToast('Tugas penjagaan diri ditambah! 🌸', 'success');
+        }
+
+        function filterCare(filter) {
+            careFilter = filter;
+            document.querySelectorAll('#careFilters button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderCareTasks();
+        }
+
+        function renderCareTasks() {
+            if (!currentUser) return;
+            let tasks = DB.getCareTasks(currentUser.username);
+            const today = new Date().toDateString();
+            tasks = tasks.filter(t => new Date(t.added || Date.now()).toDateString() === today);
+            if (careFilter !== 'all') tasks = tasks.filter(t => t.category === careFilter);
+            const container = document.getElementById('careTasks');
+            if (tasks.length === 0) { container.innerHTML = '<p style="color:var(--text-muted);">Tiada tugas. Tambah tugas di atas! 🌸</p>'; updateCareProgress(); return; }
+            container.innerHTML = tasks.map((t, idx) => {
+                const allTasks = DB.getCareTasks(currentUser.username);
+                const realIdx = allTasks.findIndex(at => at.name === t.name && at.added === t.added);
+                return `
+                    <div class="care-task ${t.done ? 'done' : ''}" onclick="toggleCareTask(${realIdx})">
+                        <div class="check">${t.done ? '✓' : ''}</div>
+                        <div class="task-info">
+                            <div class="name">${t.name}</div>
+                            ${t.desc ? `<div class="desc">${t.desc}</div>` : ''}
+                        </div>
+                        <span class="cat ${t.category}">${t.category}</span>
+                        <button class="delete-btn" onclick="event.stopPropagation();if(confirm('Padam tugas ini?')){deleteCareTask(${realIdx})}" style="color:var(--danger);background:none;border:none;cursor:pointer;font-size:14px;opacity:0.5;">✕</button>
+                    </div>
+                `;
+            }).join('');
+            updateCareProgress();
+        }
+
+        function toggleCareTask(idx) {
+            if (!currentUser) return;
+            DB.toggleCareTask(currentUser.username, idx);
+            renderCareTasks();
+            refreshDashboard();
+        }
+
+        function deleteCareTask(idx) {
+            if (!currentUser) return;
+            DB.deleteCareTask(currentUser.username, idx);
+            renderCareTasks();
+            refreshDashboard();
+            showToast('Tugas dipadam.', 'info');
+        }
+
+        function updateCareProgress() {
+            if (!currentUser) return;
+            const tasks = DB.getCareTasks(currentUser.username);
+            const today = new Date().toDateString();
+            const todayTasks = tasks.filter(t => new Date(t.added || Date.now()).toDateString() === today);
+            const done = todayTasks.filter(t => t.done).length;
+            const total = todayTasks.length || 1;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progressText').textContent = `${done}/${todayTasks.length}`;
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        // ========== AFFIRMATIONS ==========
+        function setAffirmationCategory(category) {
+            currentAffirmationCategory = category;
+            document.querySelectorAll('#affirmCategories button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            newAffirmation();
+        }
+
+        function newAffirmation() {
+            let pool = currentAffirmationCategory === 'all' ? ALL_AFFIRMATIONS : (AFFIRMATIONS[currentAffirmationCategory] || ALL_AFFIRMATIONS);
+            const affirmation = pool[Math.floor(Math.random() * pool.length)];
+            document.getElementById('affirmationText').innerHTML = `"${affirmation}"`;
+            document.getElementById('affirmationAuthor').textContent = '— MindCare Malaysia';
+            const dashAff = document.getElementById('dashAffirmation');
+            if (dashAff) dashAff.innerHTML = `"${affirmation}"`;
+        }
+
+        function saveFavoriteAffirmation() {
+            const text = document.getElementById('affirmationText').innerText;
+            navigator.clipboard.writeText(text).then(() => showToast('✨ Afirmasi disalin!', 'success'))
+                .catch(() => showToast('💡 ' + text, 'info'));
+        }
+
+        // ========== ADMIN PANEL ==========
+        function renderAdminPanel() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Akses admin sahaja.', 'error');
+                navigate('dashboard');
+                return;
+            }
+            switchAdminTab('overview');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('#adminTabs button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            const content = document.getElementById('adminContent');
+            const users = DB.getAllUsers();
+            const students = DB.getStudents();
+            const counselors = DB.getCounselors();
+            const apps = DB.appointments || [];
+
+            if (tab === 'overview') {
+                const moods = users.reduce((sum, u) => sum + (u.moods || []).length, 0);
+                const journals = users.reduce((sum, u) => sum + (u.journals || []).length, 0);
+                const totalMedMins = users.reduce((sum, u) => sum + ((u.meditation || {}).totalMinutes || 0), 0);
+                content.innerHTML = `
+                    <div class="dash-stats" style="margin-bottom:20px;">
+                        <div class="stat-card"><div class="stat-icon" style="background:rgba(59,130,246,0.15);">👥</div><div class="stat-info"><h3>${users.length}</h3><p>Jumlah Pengguna</p></div></div>
+                        <div class="stat-card"><div class="stat-icon" style="background:rgba(16,185,129,0.15);">🎓</div><div class="stat-info"><h3>${students.length}</h3><p>Pelajar Aktif</p></div></div>
+                        <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,0.15);">👨‍⚕️</div><div class="stat-info"><h3>${counselors.length}</h3><p>Kaunselor</p></div></div>
+                        <div class="stat-card"><div class="stat-icon" style="background:rgba(239,68,68,0.15);">📅</div><div class="stat-info"><h3>${apps.length}</h3><p>Temujanji</p></div></div>
+                        <div class="stat-card"><div class="stat-icon" style="background:rgba(139,92,246,0.15);">😊</div><div class="stat-info"><h3>${moods}</h3><p>Jumlah Mood</p></div></div>
+                        <div class="stat-card"><div class="stat-icon" style="background:rgba(251,191,36,0.15);">📝</div><div class="stat-info"><h3>${journals}</h3><p>Jurnal Ditulis</p></div></div>
+                    </div>
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>👥 Senarai Pengguna</h2></div>
+                        <table class="data-table">
+                            <tr><th>ID</th><th>Nama</th><th>Peranan</th><th>Mood</th><th>Jurnal</th><th>Daftar</th></tr>
+                            ${users.slice(0, 15).map(u => `
+                                <tr>
+                                    <td>${u.username}</td>
+                                    <td>${u.settings?.name || u.name || u.username}</td>
+                                    <td><span class="status-badge active">${u.role || 'student'}</span></td>
+                                    <td>${(u.moods || []).length}</td>
+                                    <td>${(u.journals || []).length}</td>
+                                    <td>${new Date(u.createdAt).toLocaleDateString('ms-MY')}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    </div>
+                    <div class="copyright-bar" style="margin-top:20px;">
+                        <strong>© 2026 IrfanRizal — MindCare Malaysia</strong> | Panel Admin v1.0
+                    </div>
+                `;
+            } else if (tab === 'users') {
+                content.innerHTML = `
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>👥 Semua Pengguna (${users.length})</h2></div>
+                        <table class="data-table">
+                            <tr><th>ID</th><th>Nama</th><th>Peranan</th><th>Uni</th><th>Mood</th><th>Jurnal</th><th>Daftar</th></tr>
+                            ${users.map(u => `
+                                <tr>
+                                    <td>${u.username}</td>
+                                    <td>${u.settings?.name || u.name || u.username}</td>
+                                    <td><span class="status-badge ${u.role === 'admin' ? 'pending' : u.role === 'counselor' ? 'active' : 'active'}">${u.role || 'student'}</span></td>
+                                    <td>${(u.settings?.university || '-')}</td>
+                                    <td>${(u.moods || []).length}</td>
+                                    <td>${(u.journals || []).length}</td>
+                                    <td>${new Date(u.createdAt).toLocaleDateString('ms-MY')}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    </div>
+                `;
+            } else if (tab === 'counselors') {
+                content.innerHTML = `
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>👨‍⚕️ Senarai Kaunselor (${counselors.length})</h2></div>
+                        ${counselors.length === 0 ? '<p style="color:var(--text-muted);">Tiada kaunselor didaftarkan.</p>' : `
+                        <table class="data-table">
+                            <tr><th>ID</th><th>Nama</th><th>Emel</th><th>Daftar</th></tr>
+                            ${counselors.map(u => `
+                                <tr>
+                                    <td>${u.username}</td>
+                                    <td>${u.settings?.name || u.name || u.username}</td>
+                                    <td>${u.settings?.email || '-'}</td>
+                                    <td>${new Date(u.createdAt).toLocaleDateString('ms-MY')}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                        `}
+                    </div>
+                `;
+            } else if (tab === 'appointments') {
+                content.innerHTML = `
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>📅 Temujanji Kaunseling (${apps.length})</h2></div>
+                        ${apps.length === 0 ? '<p style="color:var(--text-muted);">Tiada temujanji.</p>' : `
+                        <table class="data-table">
+                            <tr><th>Pelajar</th><th>Kaunselor</th><th>Tarikh</th><th>Status</th></tr>
+                            ${apps.map(a => `
+                                <tr>
+                                    <td>${a.student}</td>
+                                    <td>${a.counselor}</td>
+                                    <td>${new Date(a.date).toLocaleDateString('ms-MY')}</td>
+                                    <td><span class="status-badge ${a.status === 'confirmed' ? 'active' : a.status === 'pending' ? 'pending' : 'inactive'}">${a.status || 'pending'}</span></td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                        `}
+                    </div>
+                `;
+            } else if (tab === 'reports') {
+                const totalMoods = users.reduce((sum, u) => sum + (u.moods || []).length, 0);
+                const totalJournals = users.reduce((sum, u) => sum + (u.journals || []).length, 0);
+                const avgMood = users.reduce((sum, u) => {
+                    const moods = u.moods || [];
+                    return sum + (moods.length > 0 ? moods.reduce((s, m) => s + m.score, 0) / moods.length : 0);
+                }, 0) / (users.length || 1);
+                content.innerHTML = `
+                    <div class="dash-two-col">
+                        <div class="dash-panel" style="text-align:center;">
+                            <div style="font-size:36px;font-weight:800;color:var(--primary-light);">${totalMoods}</div>
+                            <div style="color:var(--text-muted);">Jumlah Mood Dicatat</div>
+                        </div>
+                        <div class="dash-panel" style="text-align:center;">
+                            <div style="font-size:36px;font-weight:800;color:var(--accent);">${totalJournals}</div>
+                            <div style="color:var(--text-muted);">Jurnal Ditulis</div>
+                        </div>
+                        <div class="dash-panel" style="text-align:center;">
+                            <div style="font-size:36px;font-weight:800;color:var(--secondary);">${avgMood.toFixed(1)}</div>
+                            <div style="color:var(--text-muted);">Purata Mood (1-5)</div>
+                        </div>
+                        <div class="dash-panel" style="text-align:center;">
+                            <div style="font-size:36px;font-weight:800;color:var(--info);">${users.length}</div>
+                            <div style="color:var(--text-muted);">Pengguna Berdaftar</div>
+                        </div>
+                    </div>
+                    <div class="copyright-bar" style="margin-top:20px;">
+                        <strong>© 2026 IrfanRizal — MindCare Malaysia</strong> | Laporan Sistem
+                    </div>
+                `;
+            }
+        }
+
+        // ========== COUNSELOR PANEL ==========
+        function renderCounselorPanel() {
+            if (!currentUser || (currentUser.role !== 'counselor' && currentUser.role !== 'admin')) {
+                showToast('Akses kaunselor sahaja.', 'error');
+                navigate('dashboard');
+                return;
+            }
+            switchCounselorTab('appointments');
+        }
+
+        function switchCounselorTab(tab) {
+            document.querySelectorAll('#counselorTabs button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            const content = document.getElementById('counselorContent');
+
+            if (tab === 'appointments') {
+                const apps = DB.appointments || [];
+                const myApps = apps.filter(a => a.counselor === currentUser.username || currentUser.role === 'admin');
+                content.innerHTML = `
+                    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+                        <button class="btn btn-primary btn-sm" onclick="showNewAppointmentModal()">📅 Buat Temujanji</button>
+                    </div>
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>📅 Temujanji Saya</h2></div>
+                        ${myApps.length === 0 ? '<p style="color:var(--text-muted);">Tiada temujanji.</p>' : myApps.map(a => `
+                            <div class="appointment-card">
+                                <div class="apt-header">
+                                    <div class="apt-student">🎓 ${a.student}</div>
+                                    <div class="apt-date">${new Date(a.date).toLocaleString('ms-MY')}</div>
+                                </div>
+                                <div class="apt-body">${a.notes || 'Tiada nota tambahan'}</div>
+                                <div class="apt-footer">
+                                    <span class="status-badge ${a.status === 'confirmed' ? 'active' : 'pending'}">${a.status || 'pending'}</span>
+                                    <button class="btn btn-xs btn-success" onclick="confirmAppointment('${a.student}', '${a.date}')">✓ Sahkan</button>
+                                    <button class="btn btn-xs btn-danger" onclick="cancelAppointment('${a.student}', '${a.date}')">✕ Batal</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (tab === 'students') {
+                const students = DB.getStudents();
+                content.innerHTML = `
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>🎓 Pelajar (${students.length})</h2></div>
+                        <table class="data-table">
+                            <tr><th>ID</th><th>Nama</th><th>Mood</th><th>Jurnal</th><th>Uni</th></tr>
+                            ${students.map(s => `
+                                <tr>
+                                    <td>${s.username}</td>
+                                    <td>${s.settings?.name || s.name || s.username}</td>
+                                    <td>${(s.moods || []).length}</td>
+                                    <td>${(s.journals || []).length}</td>
+                                    <td>${s.settings?.university || '-'}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    </div>
+                `;
+            } else if (tab === 'notes') {
+                const notes = DB.counselorNotes || [];
+                const myNotes = notes.filter(n => n.counselor === currentUser.username);
+                content.innerHTML = `
+                    <div style="display:flex;gap:10px;margin-bottom:16px;">
+                        <button class="btn btn-primary btn-sm" onclick="showAddNoteModal()">📝 Tambah Nota</button>
+                    </div>
+                    <div class="dash-panel">
+                        <div class="panel-header"><h2>📝 Nota Kaunseling</h2></div>
+                        ${myNotes.length === 0 ? '<p style="color:var(--text-muted);">Tiada nota kaunseling.</p>' : myNotes.map(n => `
+                            <div class="appointment-card">
+                                <div class="apt-header">
+                                    <div class="apt-student">🎓 ${n.student}</div>
+                                    <div class="apt-date">${new Date(n.date).toLocaleDateString('ms-MY')}</div>
+                                </div>
+                                <div class="apt-body">${n.content}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function showNewAppointmentModal() {
+            const students = DB.getStudents();
+            const modal = document.getElementById('modalOverlay');
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <h2 style="font-weight:800;margin-bottom:16px;">📅 Buat Temujanji Baru</h2>
+                <div class="input-group">
+                    <label>Pelajar</label>
+                    <select id="aptStudent" style="width:100%;">
+                        ${students.map(s => `<option value="${s.username}">${s.settings?.name || s.name || s.username}</option>`).join('')}
+                        <option value="others">Pelajar Lain</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tarikh & Masa</label>
+                    <input type="datetime-local" id="aptDate" style="width:100%;">
+                </div>
+                <div class="input-group">
+                    <label>Nota</label>
+                    <textarea id="aptNotes" placeholder="Nota untuk temujanji..." style="width:100%;"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="saveAppointment()">💾 Simpan Temujanji</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        function saveAppointment() {
+            const student = document.getElementById('aptStudent').value;
+            const date = document.getElementById('aptDate').value;
+            const notes = document.getElementById('aptNotes').value.trim();
+            if (!student || !date) { showToast('Sila isi pelajar dan tarikh.', 'error'); return; }
+            const apps = DB.appointments || [];
+            apps.push({ student, counselor: currentUser.username, date: new Date(date).getTime(), notes, status: 'pending' });
+            DB.appointments = apps;
+            closeModal();
+            showToast('📅 Temujanji dibuat!', 'success');
+            switchCounselorTab('appointments');
+        }
+
+        function confirmAppointment(student, date) {
+            let apps = DB.appointments || [];
+            const idx = apps.findIndex(a => a.student === student && a.date == date);
+            if (idx >= 0) { apps[idx].status = 'confirmed'; DB.appointments = apps; }
+            switchCounselorTab('appointments');
+            showToast('✅ Temujanji disahkan!', 'success');
+        }
+
+        function cancelAppointment(student, date) {
+            let apps = DB.appointments || [];
+            const idx = apps.findIndex(a => a.student === student && a.date == date);
+            if (idx >= 0) apps.splice(idx, 1);
+            DB.appointments = apps;
+            switchCounselorTab('appointments');
+            showToast('Temujanji dibatalkan.', 'info');
+        }
+
+        function showAddNoteModal() {
+            const students = DB.getStudents();
+            const modal = document.getElementById('modalOverlay');
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <h2 style="font-weight:800;margin-bottom:16px;">📝 Nota Kaunseling Baru</h2>
+                <div class="input-group">
+                    <label>Pelajar</label>
+                    <select id="noteStudent" style="width:100%;">
+                        ${students.map(s => `<option value="${s.username}">${s.settings?.name || s.name || s.username}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Kandungan Nota</label>
+                    <textarea id="noteContent" placeholder="Tulis nota kaunseling..." rows="6" style="width:100%;"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="saveCounselorNote()">💾 Simpan Nota</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        function saveCounselorNote() {
+            const student = document.getElementById('noteStudent').value;
+            const content = document.getElementById('noteContent').value.trim();
+            if (!content) { showToast('Sila isi kandungan nota.', 'error'); return; }
+            const notes = DB.counselorNotes || [];
+            notes.push({ counselor: currentUser.username, student, content, date: Date.now() });
+            DB.counselorNotes = notes;
+            closeModal();
+            showToast('📝 Nota disimpan!', 'success');
+            switchCounselorTab('notes');
+        }
+
+        // ========== SETTINGS ==========
+        function loadSettings() {
+            if (!currentUser) return;
+            const settings = DB.getSettings(currentUser.username);
+            document.getElementById('settingsName').value = settings.name || currentUser.name || '';
+            document.getElementById('settingsEmail').value = settings.email || '';
+            if (document.getElementById('settingsUniversity')) document.getElementById('settingsUniversity').value = settings.university || '';
+        }
+
+        function saveSettings() {
+            if (!currentUser) return;
+            const name = document.getElementById('settingsName').value.trim();
+            const email = document.getElementById('settingsEmail').value.trim();
+            const university = document.getElementById('settingsUniversity') ? document.getElementById('settingsUniversity').value : '';
+            if (!name) { showToast('Nama tidak boleh kosong.', 'error'); return; }
+            DB.updateSettings(currentUser.username, { name, email, university });
+            currentUser = DB.currentUser;
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+            showToast('Tetapan disimpan! ✅', 'success');
+            refreshDashboard();
+        }
+
+        function deleteAccount() {
+            if (!currentUser) return;
+            if (!confirm('Anda pasti mahu padam akaun dan SEMUA data? Tindakan ini TIDAK BOLEH dibatalkan.')) return;
+            if (!confirm('Benar-benar padam? Semua mood, jurnal, dan kemajuan akan hilang.')) return;
+            let users = DB.users;
+            users = users.filter(u => u.username !== currentUser.username);
+            DB.users = users;
+            DB.currentUser = null;
+            currentUser = null;
+            document.getElementById('navbar').style.display = 'none';
+            document.getElementById('announcementBar').style.display = 'none';
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('pageLanding').classList.add('active');
+            document.getElementById('crisisBanner').classList.remove('show');
+            showToast('Akaun dipadam. Jaga diri! 💚', 'info');
+        }
+
+        // ========== INIT ==========
+        function init() {
+            const saved = DB.currentUser;
+            if (saved) {
+                const user = DB.users.find(u => u.username === saved.username);
+                if (user) { loginUser(user); return; }
+            }
+            document.getElementById('pageLanding').classList.add('active');
+            document.getElementById('navbar').style.display = 'none';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+            if (e.ctrlKey && e.key === 'm') { e.preventDefault(); navigate('mood'); }
+            if (e.ctrlKey && e.key === 'j') { e.preventDefault(); navigate('journal'); }
+            if (e.ctrlKey && e.key === 'd') { e.preventDefault(); navigate('dashboard'); }
+        });
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ═══════ START ═══════
+        init();
+    </script>
+</body>
+</html>
